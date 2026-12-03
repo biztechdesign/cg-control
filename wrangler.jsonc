@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Worker name — rename to whatever the real Cloudflare account/project
+  // uses before deploying; this is just a placeholder identifier, not a
+  // secret.
+  "name": "cgcontrols-admin",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // Preview URLs are public by default; kept off.
+  "preview_urls": false,
+}

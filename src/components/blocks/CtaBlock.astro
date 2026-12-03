@@ -1,0 +1,14 @@
+---
+import CtaBand from '../CtaBand.astro';
+
+interface Props {
+  heading: string;
+  body?: string;
+  buttonLabel: string;
+  buttonHref: string;
+}
+
+const { heading, body, buttonLabel, buttonHref } = Astro.props;
+---
+
+<CtaBand heading={heading} body={body} buttonLabel={buttonLabel} buttonHref={buttonHref} />

@@ -1,0 +1,20 @@
+---
+// Renders plain-text body copy as real paragraphs, with the tiny safe inline
+// syntax from src/lib/richtext.ts (links, inline code, bold). Every node is a
+// normal Astro expression — never set:html — so there is no HTML the author
+// typed that could reach the page unescaped.
+import { paragraphs } from '../lib/richtext';
+import InlineText from './InlineText.astro';
+
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+---
+
+{paragraphs(text).map((paragraph) => (
+  <p>
+    <InlineText text={paragraph} />
+  </p>
+))}

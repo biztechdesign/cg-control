@@ -1,0 +1,131 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
+import IconArrow from '@material-symbols/svg-400/outlined/arrow_forward.svg';
+import IconChevron from '@material-symbols/svg-400/outlined/keyboard_arrow_down.svg';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+// Real projects from the live site, filterable by industry and by service
+// (per the spec) — two independent dimensions that narrow the grid
+// together, not either/or. The service list comes live from the Services
+// collection (same anti-duplication pattern as the nav/homepage) rather
+// than a second hardcoded array, so a renamed or added service never goes
+// stale here.
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const home = await getEntry('home', 'home');
+if (!home) throw new Error('src/content/home.json is missing its "home" entry');
+
+const industryFilters = [
+  'All',
+  'Pharma & Life Sciences',
+  'Medical Devices',
+  'Food, Beverage & Dairy',
+  'Industrial Manufacturing',
+];
+
+const serviceFilters = [
+  { value: 'All', label: 'All services' },
+  ...services.map((s) => ({ value: s.id, label: s.data.navLabel ?? s.data.headline })),
+];
+---
+
+<BaseLayout
+  title="Projects | CG Controls"
+  description="Automation, SCADA and machine vision projects delivered for regulated manufacturers in Ireland and further afield."
+>
+  <PageHero
+    eyebrow="Our work"
+    heading="Projects."
+    intro="Real automation, SCADA and machine vision projects, filterable by industry and service."
+  />
+
+  <section class="section section--alt">
+    <div class="reveal section-inner" data-reveal="projects" data-visible="false">
+      <h2 class="visually-hidden">All projects</h2>
+      <div class="filter-bar">
+        <div
+          class="filter-tabs"
+          role="group"
+          aria-label="Filter projects by industry"
+          data-filter-group="industry"
+        >
+          {industryFilters.map((f, i) => (
+            <button type="button" class="filter-tab" data-filter={f} aria-pressed={i === 0}>
+              {f}
+            </button>
+          ))}
+        </div>
+        <div class="filter-select">
+          <label class="filter-select__label" for="service-filter">
+            Service:
+          </label>
+          <select id="service-filter" class="filter-select__control" data-filter-group="service">
+            {serviceFilters.map((f) => (
+              <option value={f.value}>{f.label}</option>
+            ))}
+          </select>
+          <IconChevron
+            aria-hidden="true"
+            class="filter-select__icon"
+            width={20}
+            height={20}
+            fill="currentColor"
+          />
+        </div>
+      </div>
+
+      <div class="projects-grid projects-grid--filtered stagger" data-project-grid>
+        {projects.map((project) => {
+          const image = project.data.diagramImage;
+          return (
+            <a
+              href={`/projects/${project.id}/`}
+              class="card projects-grid__card"
+              data-project-sector={project.data.filterSector}
+              data-project-services={project.data.relatedServiceSlugs.join(' ')}
+            >
+              <div
+                aria-hidden="true"
+                class:list={['projects-grid__image', { 'projects-grid__image--real': image }]}
+              >
+                {image ? (
+                  <Picture
+                    src={image}
+                    alt=""
+                    formats={['avif', 'webp']}
+                    width={image.width}
+                    height={image.height}
+                    loading="lazy"
+                  />
+                ) : (
+                  <span class="font-mono">[ PROJECT PHOTOGRAPHY ]</span>
+                )}
+              </div>
+              <div class="projects-grid__body">
+                <span class="chip">{project.data.filterSector}</span>
+                <h3>{project.data.projectTitle}</h3>
+                <p>{project.data.listSummary}</p>
+                <IconArrow
+                  aria-hidden="true"
+                  class="card-arrow"
+                  width={20}
+                  height={20}
+                  fill="currentColor"
+                />
+              </div>
+            </a>
+          );
+        })}
+      </div>
+
+      <p class="empty-state" data-project-empty hidden>
+        No projects match this filter yet.
+      </p>
+    </div>
+  </section>
+
+  <CtaBand heading={home.data.ctaHeading} body={home.data.ctaBody} />
+</BaseLayout>

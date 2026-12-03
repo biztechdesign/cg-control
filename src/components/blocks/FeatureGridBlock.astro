@@ -1,0 +1,85 @@
+---
+interface Item {
+  n?: string;
+  title: string;
+  detail: string;
+}
+
+interface Props {
+  variant?: 'default' | 'alt';
+  eyebrow?: string;
+  heading: string;
+  intro?: string;
+  items: Item[];
+}
+
+const { variant = 'default', eyebrow, heading, intro, items } = Astro.props;
+---
+
+<section class:list={['section', { 'section--alt': variant === 'alt' }]}>
+  <div class="reveal section-inner" data-reveal="block" data-visible="false">
+    <div class="section-intro">
+      {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+      <h2>{heading}</h2>
+      {intro && <p>{intro}</p>}
+    </div>
+    <div class="feature-grid stagger">
+      {items.map((item) => (
+        <div class="feature-tile">
+          {item.n && <span class="font-mono feature-tile__n">{item.n}</span>}
+          <h3>{item.title}</h3>
+          <p>{item.detail}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .feature-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .feature-tile {
+    padding: 24px;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+    transition:
+      transform var(--duration-control) var(--ease-out-expo),
+      border-color var(--duration-control) ease;
+  }
+
+  .feature-tile:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-accent);
+  }
+
+  .feature-tile__n {
+    display: block;
+    font-size: 12px;
+    color: var(--color-accent-text);
+    margin-bottom: 10px;
+  }
+
+  .feature-tile h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 8px;
+  }
+
+  .feature-tile p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-ink-soft);
+    margin: 0;
+  }
+
+  @media (min-width: 768px) {
+    .feature-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

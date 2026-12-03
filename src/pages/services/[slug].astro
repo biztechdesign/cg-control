@@ -1,0 +1,188 @@
+---
+import { getCollection } from 'astro:content';
+import { Picture } from 'astro:assets';
+import IconArrow from '@material-symbols/svg-400/outlined/arrow_forward.svg';
+import ServicePageLayout from '../../layouts/ServicePageLayout.astro';
+import BrandOrbit from '../../components/BrandOrbit.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('services');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+
+// Spec §9: Service template = "...→ related projects → CTA". Not every
+// service has a matching case study yet (IT/OT & Cybersecurity,
+// Infrastructure & Virtualisation and Support are all new practice
+// areas) — the section below is simply omitted rather than forced.
+const allProjects = await getCollection('projects');
+const relatedProjects = allProjects
+  .filter((project) => (project.data.relatedServiceSlugs ?? []).includes(entry.id))
+  .sort((a, b) => a.data.order - b.data.order);
+---
+
+<ServicePageLayout
+  title={data.title}
+  description={data.description}
+  eyebrow={data.eyebrow}
+  headline={data.headline}
+  intro={data.intro}
+  isNew={data.isNew}
+  features={data.features}
+  featuresHeading={data.featuresHeading}
+  standards={data.standards}
+  media={data.media}
+  heroImage={data.heroImage}
+>
+  {data.extraSections.map((section) => (
+    <section
+      class:list={[
+        'section',
+        'text-band',
+        section.variant === 'alt' ? 'text-band--deep section--deep' : 'text-band--light',
+      ]}
+    >
+      {section.variant === 'alt' && <div class="brand-mark text-band__mark" aria-hidden="true" />}
+      <div class="reveal section-inner" data-reveal="text-band" data-visible="false">
+        <div class="section-intro section-intro--split">
+          <span class="eyebrow">{section.eyebrow}</span>
+          <h2>{section.heading}</h2>
+          <p>{section.body}</p>
+        </div>
+        {section.variant !== 'alt' && (
+          <div class="text-band__art">
+            <BrandOrbit />
+          </div>
+        )}
+      </div>
+    </section>
+  ))}
+
+  {relatedProjects.length > 0 && (
+    <section class="section section--alt related-projects">
+      <div class="reveal section-inner" data-reveal="related" data-visible="false">
+        <span class="eyebrow">Our work</span>
+        <h2 class="related-projects__heading">Related projects</h2>
+        <div class="related-projects__grid stagger">
+          {relatedProjects.map((project) => (
+            <a href={`/projects/${project.id}/`} class="card related-project-card">
+              {project.data.diagramImage && (
+                <div aria-hidden="true" class="related-project-card__image">
+                  <Picture
+                    src={project.data.diagramImage}
+                    alt=""
+                    formats={['avif', 'webp']}
+                    width={project.data.diagramImage.width}
+                    height={project.data.diagramImage.height}
+                    loading="lazy"
+                  />
+                </div>
+              )}
+              <div class="related-project-card__body">
+                <span class="chip">{project.data.filterSector}</span>
+                <h3>{project.data.projectTitle}</h3>
+                <p>{project.data.listSummary}</p>
+                <IconArrow
+                  aria-hidden="true"
+                  class="card-arrow"
+                  width={20}
+                  height={20}
+                  fill="currentColor"
+                />
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</ServicePageLayout>
+
+<style>
+  /* Same card as the home page's "Featured projects": the case study's
+     own image shown whole on a white frame, sector chip, title, summary,
+     and an arrow that appears on hover. */
+  .related-projects__heading {
+    margin: 14px 0 40px;
+    font-size: var(--type-h2);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+  }
+
+  .related-projects__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .related-project-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .related-project-card__image {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #fff;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .related-project-card__image :global(picture) {
+    display: contents;
+  }
+
+  .related-project-card__image :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.6s var(--ease-out-expo);
+  }
+
+  .related-project-card:hover .related-project-card__image :global(img) {
+    transform: scale(1.04);
+  }
+
+  .related-project-card__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 24px;
+  }
+
+  .related-project-card__body .chip {
+    align-self: flex-start;
+    font-size: 11px;
+    color: var(--color-accent-text);
+    border-color: rgb(10 111 166 / 30%);
+    background: rgb(10 111 166 / 5%);
+  }
+
+  .related-project-card h3 {
+    font-size: var(--type-h3);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    font-weight: 600;
+    margin: 16px 0 8px;
+  }
+
+  .related-project-card p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-ink-soft);
+    margin: 0 0 18px;
+  }
+
+  .related-project-card .card-arrow {
+    margin-top: auto;
+  }
+</style>

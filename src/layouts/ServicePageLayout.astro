@@ -1,0 +1,178 @@
+---
+import type { ImageMetadata } from 'astro';
+import BaseLayout from './BaseLayout.astro';
+import MediaGallery from '../components/MediaGallery.astro';
+import PageHero from '../components/PageHero.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import IconVerified from '@material-symbols/svg-400/outlined/verified.svg';
+
+interface Feature {
+  n: string;
+  title: string;
+  detail: string;
+}
+
+interface MediaItem {
+  image: ImageMetadata;
+  alt: string;
+  caption?: string;
+  category?: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  eyebrow: string;
+  headline: string;
+  intro: string;
+  isNew?: boolean;
+  features: Feature[];
+  /** Visible title for the features list. */
+  featuresHeading?: string;
+  standards?: string[];
+  /** Real product/technical photography — CG Controls' own, migrated from
+   * their live site (see CLAUDE.md for sourcing notes). Optional: most
+   * service pages have none yet. Rendered above the fold, so eager-loaded. */
+  media?: MediaItem[];
+  /** Full-width hero background photograph (optional). Sits behind the
+   * hero text under a navy overlay; pages without one keep the plain navy
+   * hero with the brand mark. */
+  heroImage?: ImageMetadata;
+  parentLabel?: string;
+  parentHref?: string;
+  /** Service pages use schema.org Service; product pages (SmartVIS, Vial
+   * Counting) reuse this layout but are actual products, not services. */
+  schemaType?: 'Service' | 'Product';
+}
+
+const {
+  title,
+  description,
+  eyebrow,
+  headline,
+  intro,
+  isNew = false,
+  features,
+  featuresHeading = 'Features',
+  standards = [],
+  media = [],
+  heroImage,
+  parentLabel = 'Services',
+  parentHref = '/services/',
+  schemaType = 'Service',
+} = Astro.props;
+
+const trail = [
+  { label: 'Home', href: '/' },
+  { label: parentLabel, href: parentHref },
+  { label: headline },
+];
+
+const entityJsonLd =
+  schemaType === 'Product'
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: headline,
+        description: intro,
+        brand: { '@type': 'Organization', name: 'CG Controls Ltd.' },
+      }
+    : {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: headline,
+        description: intro,
+        provider: { '@type': 'Organization', name: 'CG Controls Ltd.' },
+        areaServed: 'IE',
+      };
+---
+
+<BaseLayout title={title} description={description}>
+  <Breadcrumbs trail={trail} />
+  <script type="application/ld+json" set:html={JSON.stringify(entityJsonLd)}></script>
+  <PageHero eyebrow={eyebrow} heading={headline} intro={intro} image={heroImage}>
+    {isNew && (
+      <span slot="badge" class="chip service-hero__new">
+        New service — being added to our offering
+      </span>
+    )}
+    <div class="hero__actions">
+      <a href="/contact/" class="btn btn-primary">
+        Talk to an engineer
+      </a>
+      <a href="/projects/" class="btn btn-ghost-light">
+        View related projects
+      </a>
+    </div>
+  </PageHero>
+
+  {media.length > 0 && (
+    <section class="section section--alt media-section">
+      <div class="reveal section-inner" data-reveal="media" data-visible="false">
+        <div class="section-intro">
+          <span class="eyebrow">Our Hardware</span>
+          <h2>Hardware you can trust</h2>
+        </div>
+        <MediaGallery items={media} />
+      </div>
+    </section>
+  )}
+
+  {features.length > 0 && (
+    <section class="section">
+      <div class="reveal section-inner" data-reveal="features" data-visible="false">
+        <div class="section-intro">
+          <span class="eyebrow">What you get</span>
+          <h2>{featuresHeading}</h2>
+        </div>
+        <div class="features-grid stagger">
+          {features.map((feature) => (
+            <div class="feature-tile">
+              <span class="font-mono feature-tile__n">{feature.n}</span>
+              <h3>{feature.title}</h3>
+              <p>{feature.detail}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {standards.length > 0 && (
+    <section class="section section--alt standards">
+      <div
+        class="reveal section-inner standards__inner"
+        data-reveal="standards"
+        data-visible="false"
+      >
+        <div>
+          <span class="eyebrow">Built to standard</span>
+          <h2 class="standards__heading">Standards & technologies</h2>
+        </div>
+        <ul class="standards__list stagger">
+          {standards.map((s) => (
+            <li class="standards__item">
+              <span class="standards__icon">
+                <IconVerified aria-hidden="true" width={22} height={22} fill="currentColor" />
+              </span>
+              <span class="font-mono standards__name">{s}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <slot />
+
+  <section class="cta-band">
+    <div class="reveal cta-band__inner" data-reveal="cta" data-visible="false">
+      <div class="brand-mark cta-band__mark" aria-hidden="true"></div>
+      <h2>Ready to talk through your requirements?</h2>
+      <p>Reach out to our engineering team.</p>
+      <a href="/contact/" class="btn btn-primary">
+        Talk to an engineer
+      </a>
+    </div>
+  </section>
+</BaseLayout>

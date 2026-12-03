@@ -1,0 +1,7 @@
+# Uses the general company inbox — no dedicated security contact address
+# has been confirmed by CG Controls yet. Replace Contact: with a dedicated
+# address if/when one exists.
+Contact: mailto:info@cgcontrols.ie
+Expires: 2027-09-24T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://cgcontrols.ie/.well-known/security.txt

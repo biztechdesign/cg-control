@@ -1,0 +1,112 @@
+---
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import '../styles/global.css';
+import '../styles/theme-blue.css';
+import '../styles/components.css';
+import '../styles/pages.css';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Falls back to the logo — not a proper 1200×630 social card yet; see CLAUDE.md. */
+  ogImage?: string;
+}
+
+const { title, description, ogImage = '/images/logo.png' } = Astro.props;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const ogImageURL = new URL(ogImage, Astro.site);
+
+// Preview builds must stay out of search results.
+const isPreviewBuild = process.env.GITHUB_PAGES_PREVIEW === 'true';
+// Also set PUBLIC_SITE_NOINDEX=true as a build variable on any test/staging
+// deploy (e.g. the personal-account Cloudflare Worker) so it stays out of
+// search results. Leave it UNSET on the real cgcontrols.ie production build.
+// It needs the PUBLIC_ prefix: pages are prerendered inside the Cloudflare
+// Workers runtime, where process.env is not available, but Vite inlines
+// import.meta.env.PUBLIC_* at build time.
+const noindex = isPreviewBuild || import.meta.env.PUBLIC_SITE_NOINDEX === 'true';
+
+const organizationJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'CG Controls Ltd.',
+  url: 'https://cgcontrols.ie',
+  logo: new URL('/images/logo.png', Astro.site).toString(),
+  foundingDate: '1995',
+  email: 'info@cgcontrols.ie',
+  telephone: '+353-1-296-5075',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Unit 10D Nutgrove Office Park, Rathfarnham',
+    addressLocality: 'Dublin',
+    postalCode: 'D14 F258',
+    addressCountry: 'IE',
+  },
+  sameAs: [],
+};
+---
+
+<!doctype html>
+<html lang="en-IE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- The brand theme is light only (see docs/BRAND-GUIDELINES.md). -->
+    <meta name="color-scheme" content="light" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonicalURL} />
+    <!--
+      The real CG Controls mark, as used on the live cgcontrols.ie site.
+      .ico first for browsers/crawlers that only request /favicon.ico; the
+      apple-touch icon sits on white because iOS fills transparency black.
+    -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={ogImageURL} />
+    <meta property="og:site_name" content="CG Controls" />
+    <meta property="og:locale" content="en_IE" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(organizationJsonLd)}></script>
+    <slot name="jsonld" />
+
+    <!--
+      Self-hosted (src/styles/fonts.css, imported via global.css) — no
+      third-party font request. IBM Plex Sans is the main body font, so
+      it's the one worth preloading; the other two are used sparingly
+      enough (headings, mono labels) that preloading them too would
+      compete with content-critical requests for no real benefit.
+    -->
+    <link
+      rel="preload"
+      href="/fonts/ibm-plex-sans-variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">
+      Skip to main content
+    </a>
+    <SiteHeader />
+    <main id="main">
+      <slot />
+    </main>
+    <SiteFooter />
+    <script src="../scripts/site.ts"></script>
+  </body>
+</html>

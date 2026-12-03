@@ -1,0 +1,48 @@
+---
+// The one inner-page banner, used by every template: navy band, engineering
+// grid, left-aligned text on the same edge as the logo, and either a
+// full-width photograph or the CG mark. Styles live in styles/components.css.
+import type { ImageMetadata } from 'astro';
+import { Picture } from 'astro:assets';
+
+interface Props {
+  eyebrow?: string;
+  heading: string;
+  intro?: string;
+  /** Optional background photograph (decorative, so no alt text). */
+  image?: ImageMetadata;
+  /** Short hero without the brand mark, for legal and utility pages. */
+  compact?: boolean;
+}
+
+const { eyebrow, heading, intro, image, compact = false } = Astro.props;
+---
+
+<section
+  class:list={['service-hero', { 'service-hero--photo': image, 'service-hero--compact': compact }]}
+>
+  {image ? (
+    <Picture
+      src={image}
+      alt=""
+      formats={['avif', 'webp']}
+      widths={[768, 1280, Math.min(1600, image.width)]}
+      sizes="100vw"
+      quality={50}
+      loading="eager"
+      fetchpriority="high"
+      class="service-hero__bg"
+    />
+  ) : (
+    !compact && <div class="brand-mark service-hero__mark" aria-hidden="true" />
+  )}
+  <div class="service-hero__inner">
+    <div class="service-hero__text">
+      {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+      <slot name="badge" />
+      <h1>{heading}</h1>
+      {intro && <p class="service-hero__intro">{intro}</p>}
+      <slot />
+    </div>
+  </div>
+</section>

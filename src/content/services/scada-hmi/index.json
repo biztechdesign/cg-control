@@ -1,0 +1,60 @@
+{
+  "order": 2,
+  "cardIcon": "monitor",
+  "cardDescription": "SCADA and HMI systems built on Siemens WinCC \u2014 Ireland's only certified Siemens Solution Partner for WinCC.",
+  "isNew": false,
+  "title": "SCADA & HMI | CG Controls",
+  "description": "Siemens WinCC integrator in Ireland \u2014 21 CFR Part 11 SCADA and HMI systems, from the country's only certified Siemens Solution Partner for WinCC.",
+  "eyebrow": "Services \u00b7 SCADA & HMI",
+  "headline": "SCADA & HMI",
+  "intro": "As a Siemens WinCC integrator based in Ireland, CG Controls designs Supervisory Control and Data Acquisition (SCADA) systems \u2014 control architecture comprising computers, networked data communications and graphical user interfaces for high-level supervision of machines and processes. We apply a base range of features from the latest SCADA software to every project, making day-to-day plant operation more productive, safer, cheaper and more efficient. We have experience with SCADA software from the leading automation vendors \u2014 Siemens WinCC, WinCC Flex, Pro Tool, FactoryLink, RSView32, InTouch \u2014 and database platforms including SQL Server, DB4, MS Access and InSQL.",
+  "features": [
+    {
+      "n": "01",
+      "title": "FDA 21 CFR Part 11 Compliant",
+      "detail": "Secure SCADA systems meeting FDA 21 CFR Part 11 standards for regulated environments."
+    },
+    {
+      "n": "02",
+      "title": "Integrated Reporting",
+      "detail": "Reporting systems built into the SCADA architecture, not bolted on afterwards."
+    },
+    {
+      "n": "03",
+      "title": "Integrated Audit Systems",
+      "detail": "Full audit trail capture as a core part of the system design."
+    },
+    {
+      "n": "04",
+      "title": "Archiving & Database Solutions",
+      "detail": "Reliable data archiving and database integration for long-term traceability."
+    },
+    {
+      "n": "05",
+      "title": "Recipe Management",
+      "detail": "Structured recipe management for repeatable, validated production runs."
+    },
+    {
+      "n": "06",
+      "title": "Only Certified Siemens WinCC Partner in Ireland",
+      "detail": "CG Controls is the only certified Siemens Solution Partner in Ireland for WinCC \u2014 recognised for comprehensive SCADA design and implementation expertise."
+    }
+  ],
+  "standards": ["Siemens WinCC", "FDA 21 CFR Part 11"],
+  "media": [
+    {
+      "image": "images/siemens-simatic-hmi-panels-services-scada-hmi.png",
+      "category": "HMI Panels",
+      "alt": "Range of Siemens Simatic HMI touchscreen panels of varying sizes",
+      "caption": "Siemens Simatic HMI panel range"
+    }
+  ],
+  "extraSections": [
+    {
+      "variant": "alt",
+      "eyebrow": "To confirm",
+      "heading": "Current SCADA platform coverage",
+      "body": "The list above reflects platforms confirmed on our current site. If Siemens WinCC Unified or other current-generation platforms should be added, CG Controls to confirm before this page goes live."
+    }
+  ]
+}

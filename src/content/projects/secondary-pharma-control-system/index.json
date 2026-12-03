@@ -1,0 +1,38 @@
+{
+  "order": 1,
+  "filterSector": "Pharma & Life Sciences",
+  "listSummary": "A fully compliant, paperless 21 CFR Part 11 batch control system for a leading pharmaceutical manufacturer.",
+  "relatedServiceSlugs": ["automation", "scada-hmi"],
+  "title": "Secondary Pharma – Control System | CG Controls Projects",
+  "description": "A fully compliant, paperless 21 CFR Part 11 batch control system for a leading pharmaceutical manufacturer.",
+  "projectTitle": "Secondary Pharma – Control System",
+  "sector": "Life Sciences – Secondary Pharmaceuticals",
+  "client": "Confidential client",
+  "location": "Ireland",
+  "contractType": "Automation Project",
+  "summary": "Due to growing demand for traceability in pharmaceutical manufacturing, and increasing EU and global regulation, a pharmaceutical manufacturer needed a state-of-the-art manufacturing facility to handle these requirements.",
+  "requirements": [
+    "Full batch execution system",
+    "Recipe management system",
+    "Batch, alarm and event reporting system",
+    "User interface audit system",
+    "Complete automatic and manual control of production sequences",
+    "Complete 21 CFR Part 11 compliance",
+    "Integration of multiple third-party technologies with site-standardised Siemens automation",
+    "Design of a completely versatile, flexible, step-based recipe management system",
+    "Integration with the on-site MES system",
+    "Electronic signatures authenticated against the company domain"
+  ],
+  "technologies": [
+    "Siemens automation",
+    "21 CFR Part 11",
+    "MES integration",
+    "Electronic signatures"
+  ],
+  "outcome": "A fully compliant, paperless control system.",
+  "benefits": [
+    "Converted a primarily manual, paper-based compliance and traceability process to a fully compliant automated paperless system",
+    "Gave plant operational staff a highly flexible, full-featured, user-friendly control system interface",
+    "Delivered validated system documentation and test cases, with CG Controls coordinating the full system validation"
+  ]
+}

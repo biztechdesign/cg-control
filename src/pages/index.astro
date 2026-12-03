@@ -1,0 +1,753 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { serviceIcons, industryIcon } from '../lib/icons';
+import IconArrow from '@material-symbols/svg-400/outlined/arrow_forward.svg';
+import siemensPartnerBadge from '../assets/partners/siemens-partner-badge.png';
+import cognexPartnerBadge from '../assets/partners/cognex-partner-badge.png';
+import visionInspectionUnit from '../assets/home/vision-inspection-unit.jpg';
+
+// The homepage's own copy (hero, stats, "why us" reasons, section intros,
+// CTA band) lives in src/content/home.json — a Keystatic singleton entry
+// (the Homepage singleton in the admin), not hardcoded here, so it
+// can be edited without a developer. See content.config.ts for why it's a
+// single-entry file() collection rather than a folder like the other four.
+const homeEntry = await getEntry('home', 'home');
+if (!homeEntry) throw new Error('src/content/home.json is missing its "home" entry');
+const home = homeEntry.data;
+
+// Which services/industries/projects the homepage features is driven by
+// home.json's slug lists (or, for industries, always all 4) — but each
+// card's own title/description/icon/link is read live from its real
+// collection below, never duplicated into home.json. That keeps a service
+// edited in the CMS from ever silently drifting out of sync between its
+// own page and its homepage teaser (the two used to be separately
+// hardcoded and had already drifted — see git history).
+const allServices = await getCollection('services');
+const services = home.featuredServiceSlugs
+  .map((slug) => allServices.find((s) => s.id === slug))
+  .filter((s): s is NonNullable<typeof s> => s !== undefined)
+  .map((s) => ({
+    title: s.data.headline,
+    description: s.data.cardDescription,
+    Icon: serviceIcons[s.data.cardIcon],
+    isNew: s.data.isNew,
+    href: `/services/${s.id}/`,
+  }));
+
+const industries = (await getCollection('industries'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((industry) => ({
+    Icon: industryIcon(industry.id),
+    title: industry.data.headline,
+    detail: industry.data.cardDetail,
+    href: `/industries/${industry.id}/`,
+  }));
+
+const allProjects = await getCollection('projects');
+const projects = home.featuredProjectSlugs
+  .map((slug) => allProjects.find((p) => p.id === slug))
+  .filter((p): p is NonNullable<typeof p> => p !== undefined)
+  .map((p) => ({
+    sector: p.data.filterSector,
+    title: p.data.projectTitle,
+    summary: p.data.listSummary,
+    href: `/projects/${p.id}/`,
+    // Each case study's own real, already-cleared image (architecture
+    // diagram / SCADA screen / camera range — see CLAUDE.md's imagery
+    // notes); the live site's Adobe Stock photos are deliberately not used.
+    image: p.data.diagramImage,
+  }));
+
+// Hero showcase: three core services shown through real equipment, each
+// tile linking to that service's page. Titles (and, for two of them, the
+// image + alt text) come from the services collection, so nothing here can
+// drift from the service pages. The lead photo is CG Controls' own product
+// photography from the live site's vision-system page (not stock).
+const heroService = (slug: string) => {
+  const service = allServices.find((s) => s.id === slug);
+  if (!service) throw new Error(`Homepage hero: service "${slug}" not found`);
+  return service;
+};
+const heroMediaTile = (slug: string, cover: boolean) => {
+  const service = heroService(slug);
+  const media = service.data.media[0];
+  if (!media) throw new Error(`Homepage hero: service "${slug}" has no media image`);
+  return {
+    title: service.data.headline,
+    href: `/services/${service.id}/`,
+    image: media.image,
+    alt: media.alt,
+    cover,
+  };
+};
+const heroTiles = [
+  {
+    title: heroService('machine-vision').data.headline,
+    href: '/services/machine-vision/',
+    image: visionInspectionUnit,
+    alt: 'Stainless-steel vision inspection unit with a tray of parts inside and a touchscreen operator panel on a swing arm',
+    cover: false,
+  },
+  heroMediaTile('automation', false),
+  heroMediaTile('scada-hmi', true),
+];
+---
+
+<BaseLayout
+  title="CG Controls — Automation, SCADA & OT Security | Ireland"
+  description="CG Controls designs, builds, secures and supports automation, SCADA/HMI, machine vision and IT/OT infrastructure for regulated manufacturers across Ireland and Europe."
+>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="brand-mark brand-mark--hero" aria-hidden="true"></div>
+    <div class="hero__grid">
+      <div data-reveal="hero" data-visible="false" class="reveal">
+        <span class="eyebrow">{home.heroEyebrow}</span>
+        <h1 class="hero__headline">{home.heroHeadline}</h1>
+        <p class="hero__lede">{home.heroLede}</p>
+        <div class="hero__actions">
+          <a href="/contact/" class="btn btn-primary">
+            Contact us
+          </a>
+          <a href="#projects" class="btn btn-ghost-light">
+            View our projects
+          </a>
+        </div>
+        <p class="hero__note">{home.heroNote}</p>
+      </div>
+
+      <div class="hero__showcase">
+        {heroTiles.map((tile, i) => (
+          <a href={tile.href} class:list={['hero-tile', { 'hero-tile--lead': i === 0 }]}>
+            <span class:list={['hero-tile__media', { 'hero-tile__media--cover': tile.cover }]}>
+              {i === 0 ? (
+                <Picture
+                  src={tile.image}
+                  alt={tile.alt}
+                  formats={['avif', 'webp']}
+                  widths={[640, 960, tile.image.width]}
+                  sizes="(min-width: 768px) 46vw, 100vw"
+                  loading="eager"
+                  fetchpriority="high"
+                />
+              ) : (
+                <Picture
+                  src={tile.image}
+                  alt={tile.alt}
+                  formats={['avif', 'webp']}
+                  width={tile.image.width}
+                  height={tile.image.height}
+                  loading="eager"
+                />
+              )}
+            </span>
+            <span class="hero-tile__label">
+              {tile.title}
+              <IconArrow
+                aria-hidden="true"
+                class="hero-tile__arrow"
+                width={20}
+                height={20}
+                fill="currentColor"
+              />
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- STAT STRIP -->
+  <section class="stat-strip">
+    <div data-reveal="stats" data-visible="false" class="reveal stagger stat-strip__grid">
+      {home.stats.map((stat) => (
+        <div>
+          <div
+            class="font-mono font-display stat-strip__value"
+            data-count-to={stat.value}
+            data-count-suffix={stat.suffix}
+          >
+            {stat.value}
+            {stat.suffix}
+          </div>
+          <div class="stat-strip__label">{stat.label}</div>
+        </div>
+      ))}
+    </div>
+    {/* home.statsFootnote is an internal note to CG Controls about the
+         figures above (see home.json); it is kept in the CMS but is not
+         shown to visitors. */}
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="section section--alt">
+    <div data-reveal="services" data-visible="false" class="reveal section-inner">
+      <div class="section-intro">
+        <span class="eyebrow">{home.servicesEyebrow}</span>
+        <h2>{home.servicesHeading}</h2>
+        <p>{home.servicesIntro}</p>
+      </div>
+      <div class="services-grid stagger">
+        {services.map((service) => (
+          <a href={service.href} class="card services-grid__card">
+            <div class="services-grid__card-head">
+              <span class="services-grid__icon">
+                <service.Icon aria-hidden="true" width={26} height={26} fill="currentColor" />
+              </span>
+              {service.isNew && <span class="chip services-grid__badge">New</span>}
+            </div>
+            <h3>{service.title}</h3>
+            <p>{service.description}</p>
+            <IconArrow
+              aria-hidden="true"
+              class="card-arrow"
+              width={20}
+              height={20}
+              fill="currentColor"
+            />
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="section">
+    <div data-reveal="reasons" data-visible="false" class="reveal section-inner">
+      <div class="section-intro">
+        <span class="eyebrow">{home.reasonsEyebrow}</span>
+        <h2>{home.reasonsHeading}</h2>
+      </div>
+      <div class="reasons-grid stagger">
+        {home.reasons.map((reason) => (
+          <div class="reason-tile">
+            <span class="font-mono reason-tile__n">{reason.n}</span>
+            <h3>{reason.title}</h3>
+            <p>{reason.detail}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- INDUSTRIES -->
+  <section id="industries" class="section section--deep">
+    <div class="brand-mark brand-mark--industries" aria-hidden="true"></div>
+    <div data-reveal="industries" data-visible="false" class="reveal section-inner">
+      <div class="section-intro">
+        <span class="eyebrow">{home.industriesEyebrow}</span>
+        <h2>{home.industriesHeading}</h2>
+      </div>
+      <div class="industries-grid stagger">
+        {industries.map((industry) => (
+          <a href={industry.href} class="industry-tile">
+            <span class="industry-tile__top">
+              <span class="industry-tile__icon">
+                <industry.Icon aria-hidden="true" width={26} height={26} fill="currentColor" />
+              </span>
+              <IconArrow
+                aria-hidden="true"
+                class="card-arrow"
+                width={20}
+                height={20}
+                fill="currentColor"
+              />
+            </span>
+            <div>
+              <h3>{industry.title}</h3>
+              <p>{industry.detail}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="section">
+    <div data-reveal="projects" data-visible="false" class="reveal section-inner">
+      <div class="projects-head">
+        <div class="section-intro">
+          <span class="eyebrow">{home.projectsEyebrow}</span>
+          <h2>{home.projectsHeading}</h2>
+        </div>
+        <a href="/projects/" class="btn btn-ghost-dark">
+          View all projects
+        </a>
+      </div>
+      <div class="projects-grid stagger">
+        {projects.map((project) => (
+          <a href={project.href} class="card projects-grid__card">
+            <div
+              aria-hidden="true"
+              class:list={['projects-grid__image', { 'projects-grid__image--real': project.image }]}
+            >
+              {project.image ? (
+                <Picture
+                  src={project.image}
+                  alt=""
+                  formats={['avif', 'webp']}
+                  width={project.image.width}
+                  height={project.image.height}
+                  loading="lazy"
+                />
+              ) : (
+                <span class="font-mono">[ PROJECT PHOTOGRAPHY ]</span>
+              )}
+            </div>
+            <div class="projects-grid__body">
+              <span class="chip">{project.sector}</span>
+              <h3>{project.title}</h3>
+              <p>{project.summary}</p>
+              <IconArrow
+                aria-hidden="true"
+                class="card-arrow"
+                width={20}
+                height={20}
+                fill="currentColor"
+              />
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNERS + STANDARDS -->
+  <section class="section section--alt partners">
+    <div class="section-inner partners__inner">
+      <h2 class="partners__heading">{home.partnersLabel}</h2>
+      <div>
+        <ul class="partners__logos">
+          <li class="partners__logo">
+            <Picture
+              src={siemensPartnerBadge}
+              alt="Siemens Solution Partner Industry Certified badge"
+              formats={['avif', 'webp']}
+              fallbackFormat="png"
+              width={siemensPartnerBadge.width}
+              height={siemensPartnerBadge.height}
+              loading="lazy"
+              class="partners__badge"
+            />
+          </li>
+          <li class="partners__logo">
+            <Picture
+              src={cognexPartnerBadge}
+              alt="Cognex Vision Solution Partners badge"
+              formats={['avif', 'webp']}
+              fallbackFormat="png"
+              width={cognexPartnerBadge.width}
+              height={cognexPartnerBadge.height}
+              loading="lazy"
+              class="partners__badge"
+            />
+          </li>
+        </ul>
+        <ul class="partners__standards">
+          {home.partnerCertChips.map((cert) => (
+            <li class="font-mono partners__standard">{cert}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="cta-band">
+    <div data-reveal="cta" data-visible="false" class="reveal cta-band__inner">
+      <div class="brand-mark cta-band__mark" aria-hidden="true"></div>
+      <h2>{home.ctaHeading}</h2>
+      <p>{home.ctaBody}</p>
+      <a href="/contact/" class="btn btn-primary">
+        Talk to an engineer
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* ---------- Shared home-page pieces ---------- */
+
+  .section-intro {
+    max-width: 720px;
+  }
+
+  .section-intro h2,
+  .partners__heading {
+    font-size: var(--type-h2);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  .services-grid__card h3,
+  .reason-tile h3,
+  .industry-tile h3,
+  .projects-grid__body h3 {
+    font-size: var(--type-h3);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    font-weight: 600;
+  }
+
+  .hero__lede,
+  .section-intro p {
+    text-wrap: pretty;
+  }
+
+  /* ---------- Hero ---------- */
+
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--color-panel);
+    color: #eef4f8;
+    padding: 56px 24px 64px;
+  }
+
+  /* Soft brand-blue glow behind the showcase, and a fade so the grid
+     dissolves toward the edges instead of ending in a hard frame. */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(60% 70% at 78% 45%, rgb(10 111 166 / 35%), transparent 70%),
+      linear-gradient(180deg, transparent 70%, var(--color-panel));
+    pointer-events: none;
+  }
+
+  .hero__grid {
+    position: relative;
+    max-width: var(--content-max);
+    margin: 0 auto;
+    display: grid;
+    /* minmax(0, 1fr): a bare 1fr track won't shrink below its widest child's min-content size, which overflows narrow viewports. */
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+    align-items: center;
+  }
+
+  .hero__headline {
+    font-size: var(--type-h1);
+    line-height: 1.08;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    margin: 20px 0 24px;
+    color: #fff;
+    text-wrap: balance;
+  }
+
+  .hero__lede {
+    font-size: 18px;
+    line-height: 1.65;
+    color: #b9c6d2;
+    max-width: 54ch;
+    margin: 0 0 36px;
+  }
+
+  .hero__note {
+    margin: 32px 0 0;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-panel-line);
+    font-size: 14px;
+    color: #8fa1b2;
+    max-width: 60ch;
+  }
+
+  /* Showcase: real equipment CG Controls works with, one tile per core
+     service, each linking to that service. Replaces the earlier invented
+     "SCADA overview" mock-up, which read as an unexplained widget. */
+  .hero__showcase {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .hero-tile {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 16px;
+    border: 1px solid rgb(255 255 255 / 14%);
+    background: var(--color-panel-2);
+    color: #fff;
+    text-decoration: none;
+    box-shadow: 0 30px 60px -36px rgb(0 0 0 / 75%);
+    transition:
+      transform var(--duration-control) var(--ease-out-expo),
+      border-color var(--duration-control) ease;
+  }
+
+  .hero-tile:hover {
+    transform: translateY(-4px);
+    border-color: rgb(59 176 234 / 65%);
+  }
+
+  .hero-tile--lead {
+    grid-column: 1 / -1;
+  }
+
+  .hero-tile__media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 3 / 2;
+    padding: 14px;
+    background: #fff;
+    overflow: hidden;
+  }
+
+  .hero-tile--lead .hero-tile__media {
+    /* Matches the photo's own near-white backdrop so its edges don't show. */
+    background: #fbfdfd;
+    aspect-ratio: 2 / 1;
+    padding: 16px 24px;
+  }
+
+  .hero-tile__media--cover {
+    padding: 0;
+  }
+
+  /* <Picture> wraps the <img> in <picture>; flatten it so the img sizes
+     against the fixed-ratio frame. */
+  .hero-tile__media :global(picture) {
+    display: contents;
+  }
+
+  .hero-tile__media :global(img) {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    min-width: 0;
+    min-height: 0;
+    object-fit: contain;
+    transition: transform 0.6s var(--ease-out-expo);
+  }
+
+  .hero-tile__media--cover :global(img) {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+  }
+
+  .hero-tile:hover .hero-tile__media :global(img) {
+    transform: scale(1.04);
+  }
+
+  .hero-tile__label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 18px;
+    border-top: 1px solid var(--color-panel-line);
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-tile__arrow {
+    flex-shrink: 0;
+    color: var(--brand-bright);
+    transition: transform var(--duration-control) var(--ease-out-expo);
+  }
+
+  .hero-tile:hover .hero-tile__arrow {
+    transform: translateX(4px);
+  }
+
+  /* ---------- Stat strip ---------- */
+
+  .stat-strip {
+    padding: 48px 24px 40px;
+    background: var(--color-ground);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .stat-strip__grid {
+    max-width: var(--content-max);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 24px;
+  }
+
+  .stat-strip__grid > div {
+    padding-left: 20px;
+    border-left: 2px solid var(--color-line);
+  }
+
+  .stat-strip__grid > div:first-child {
+    border-left-color: var(--color-accent);
+  }
+
+  .stat-strip__value {
+    font-size: var(--type-stat);
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-ink);
+  }
+
+  .stat-strip__label {
+    font-size: 14px;
+    color: var(--color-ink-soft);
+    margin-top: 10px;
+  }
+
+  /* ---------- Partners & standards ---------- */
+
+  /* A full section like the others (shared .section padding, real H2):
+     partner badges in equal tiles, then the standards as a row of tiles. */
+  .partners {
+    border-top: 1px solid var(--color-line);
+  }
+
+  .partners__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .partners__heading {
+    margin: 0;
+  }
+
+  .partners__logos,
+  .partners__standards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .partners__logos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .partners__logo {
+    display: grid;
+    place-items: center;
+    min-height: 124px;
+    padding: 24px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+  }
+
+  /* Never upscaled: the Cognex badge is only 53px tall at source. */
+  .partners__badge {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 60px;
+  }
+
+  .partners__standards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .partners__standard {
+    flex: 1 1 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 14px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    color: var(--color-ink);
+    white-space: nowrap;
+  }
+
+  /* ---------- Brand mark (continuity element) ---------- */
+
+  .brand-mark--hero {
+    width: min(640px, 110vw);
+    left: -220px;
+    bottom: -310px;
+  }
+
+  .section--deep {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .brand-mark--industries {
+    width: min(560px, 100vw);
+    right: -170px;
+    top: -210px;
+  }
+
+  .section--deep .section-inner {
+    position: relative;
+  }
+
+  /* ---------- Breakpoints ---------- */
+
+  @media (min-width: 600px) and (max-width: 767px) {
+    .industries-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .hero {
+      padding: 80px 40px 88px;
+    }
+
+    .hero__grid {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 72px;
+    }
+
+    .stat-strip {
+      padding: 56px 40px 44px;
+    }
+
+    .stat-strip__grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .services-grid,
+    .projects-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .reasons-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .industries-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .industry-tile {
+      min-height: 200px;
+      padding: 26px;
+    }
+
+    .partners__inner {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: 72px;
+      align-items: center;
+    }
+  }
+</style>

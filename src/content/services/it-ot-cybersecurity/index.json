@@ -1,0 +1,52 @@
+{
+  "order": 3,
+  "cardIcon": "shield",
+  "cardDescription": "Network segmentation, secure remote access and OT security aligned to IEC 62443.",
+  "isNew": true,
+  "title": "IT/OT & Cybersecurity | CG Controls",
+  "description": "OT cybersecurity, IEC 62443 Ireland — network segmentation, secure remote access and OT security aligned to IEC 62443, for regulated manufacturers.",
+  "eyebrow": "Services · IT/OT & Cybersecurity",
+  "headline": "IT/OT & Cybersecurity",
+  "intro": "A new practice area we're building out, bringing OT cybersecurity aligned to IEC 62443 to manufacturers in Ireland: extending our existing automation and networking expertise into formal network segmentation, secure remote access, and security practice aligned to the standard.",
+  "features": [
+    {
+      "n": "01",
+      "title": "Network Segmentation",
+      "detail": "Separating OT networks from IT and the wider internet to contain incidents and limit the blast radius of any compromise."
+    },
+    {
+      "n": "02",
+      "title": "Secure Remote Access",
+      "detail": "Controlled, audited remote access for engineers and vendors — replacing ad-hoc VPN and remote-desktop access with something defensible."
+    },
+    {
+      "n": "03",
+      "title": "IEC 62443 Alignment",
+      "detail": "Security practice aligned to IEC 62443, the standard for industrial automation and control systems security."
+    },
+    {
+      "n": "04",
+      "title": "Asset Visibility",
+      "detail": "Knowing what is actually on the plant network — PLCs, HMIs, SCADA servers, third-party devices — before deciding how to secure it."
+    },
+    {
+      "n": "05",
+      "title": "Incident Response Readiness",
+      "detail": "Practical, tested response plans for OT environments, where taking a system offline has different consequences than in IT."
+    },
+    {
+      "n": "06",
+      "title": "Built On Existing Expertise",
+      "detail": "Extends the network, database and communications support already part of our Service, Parts & Spares work — not a bolt-on from a different team."
+    }
+  ],
+  "standards": ["IEC 62443"],
+  "extraSections": [
+    {
+      "variant": "alt",
+      "eyebrow": "Draft content — needs CG Controls review",
+      "heading": "This page is new, not a rewrite.",
+      "body": "Unlike every other service page, there's no existing live-site content to draw from here — this is genuinely new positioning per the approved proposal (the current site has no IT/OT or cybersecurity coverage at all). The copy above is grounded in real, adjacent capabilities already on the site (networking/database support in our SLA offering) and a real standard (IEC 62443), but every claim here needs CG Controls' sign-off before this page goes live — this isn't verified the way the other five service pages are."
+    }
+  ]
+}

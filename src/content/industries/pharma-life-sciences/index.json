@@ -1,0 +1,36 @@
+{
+  "order": 1,
+  "cardDetail": "GAMP validated systems, 21 CFR Part 11 compliance.",
+  "title": "Pharma & Life Sciences | CG Controls",
+  "description": "Validated automation solutions for pharmaceutical manufacturers, meeting GAMP and 21 CFR Part 11 compliance.",
+  "eyebrow": "Industries \u00b7 Pharma & Life Sciences",
+  "headline": "Pharma & Life Sciences",
+  "intro": "As an automation controls specialist working for many of the leading pharmaceutical manufacturing companies, we have successfully implemented smart manufacturing solutions that help our customers meet regulatory compliance and achieve desired production levels while maintaining expected quality. All systems are fully validated to GAMP standards.",
+  "solutions": [
+    "Plant-wide 21 CFR Part 11 Historian & SCADA system with RSView32 & InSQL, redundant servers",
+    "WFI (Water For Injection) dispensing using ABB Satt Conn",
+    "Tabletting suite control PLC system, Siemens S7-300",
+    "Power batching/blending system with 22 dispensers/hoppers, Siemens & 21 CFR Part 11",
+    "Packaging line OEE systems for automated lines",
+    "Nicotine patch blending for large-scale manufacturing, Siemens S7-300 & 21 CFR Part 11",
+    "CIP skid control, Siemens S7-300 & OP277",
+    "Code and part verification vision systems"
+  ],
+  "certifications": ["GAMP validated", "21 CFR Part 11"],
+  "media": [
+    {
+      "image": "images/vial-counter-conveyor-industries-pharma-life-sciences.png",
+      "category": "Vial Counting",
+      "alt": "CG Controls Vial Counter MX 3, the integrated-conveyor model, with its touchscreen HMI",
+      "caption": "Our own Vial Counter, built for pharmaceutical packaging lines"
+    }
+  ],
+  "extraSections": [
+    {
+      "variant": "alt",
+      "eyebrow": "Validation",
+      "heading": "Validation documentation prepared to GAMP standards.",
+      "body": "We have extensive experience in the validation and preparation of validation documentation to GAMP standards for pharmaceutical and medical device companies. We work closely with on-site validation teams to meet regulatory compliance requirements, breaking systems down into separate functional aspects to make validation and operator training as straightforward as possible."
+    }
+  ]
+}

@@ -1,0 +1,353 @@
+@import './tokens.css';
+@import './fonts.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/*
+  The [hidden] attribute must always win over a component's own
+  `display` rule. Author CSS beats the UA default `[hidden]{display:none}`
+  at equal specificity, so any element styled with `display: flex/block/…`
+  that is later toggled `hidden` via JS silently stays visible unless this
+  rule is here. Bit us twice already (mobile nav, project filter) before
+  being made a global rule instead of a per-component patch.
+*/
+[hidden] {
+  display: none !important;
+}
+
+html {
+  /* The CSS-side half of BaseLayout's <meta name="color-scheme">: tells
+     the renderer form controls, scrollbars, etc. may legitimately go
+     dark, matching tokens.css's prefers-color-scheme block. */
+  color-scheme: light dark;
+  scroll-behavior: smooth;
+  /* WCAG 2.2's 2.4.11: a focused or scrolled-to element must never end up
+     hidden under the sticky header. scroll-padding-top reserves that
+     space for every native scroll-into-view — keyboard focus moving
+     between elements and anchor-link jumps (e.g. the skip link) alike —
+     without needing scroll-margin on each individual target. */
+  scroll-padding-top: calc(var(--header-height) + 16px);
+}
+
+body {
+  margin: 0;
+  background: var(--color-ground);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/*
+  Spec MUST: body text is 16px with a 1.5 line-height minimum. Scoped to
+  the bare element (not `body`) so it only acts as a floor for prose
+  paragraphs with no component-level override — any component's own
+  `.card p { ... }`-style rule still wins on specificity, as all of them
+  now explicitly do (see CLAUDE.md for the sitewide audit that found and
+  fixed every card/tile paragraph previously set below this floor).
+  Non-prose UI chrome (buttons, nav links, chips, labels) is never a bare
+  <p>, so this never reaches it.
+*/
+p {
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+  /* Large display headings can't always rely on word boundaries alone to
+     stay inside a 320px viewport (e.g. "manufacturing." in a 42px hero
+     heading genuinely doesn't fit) — let a long word break rather than
+     force the page to scroll horizontally. */
+  overflow-wrap: break-word;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  /* --color-accent-text, not --color-accent: the base accent only clears
+     3:1 against the dark panel background, not against the light ground
+     colors most focusable elements sit on (measured ~2.2-2.65:1) — see
+     CLAUDE.md. */
+  outline: 3px solid var(--color-accent-text);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  background: var(--color-ink);
+  color: var(--color-ground);
+  padding: 12px 18px;
+  border-radius: var(--radius-control);
+  z-index: 100;
+  transition: top 0.15s ease;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+.reveal {
+  transition:
+    opacity var(--duration-reveal) var(--ease-out-expo),
+    transform var(--duration-reveal) var(--ease-out-expo);
+  will-change: opacity, transform;
+}
+
+/*
+  Visible by default — this must work with no JS at all. Only once
+  site.ts has confirmed it can run the reveal (see html.js-reveal below)
+  does a [data-reveal] element get hidden, right before JS starts
+  observing it for scroll-in. If JS never runs, errors out, or is
+  blocked, content is never invisible.
+*/
+.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+html.js-reveal .reveal[data-visible='false'] {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+html.js-reveal .reveal[data-visible='true'] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/*
+  Cascading child reveal: add `stagger` alongside (or inside) a `.reveal`
+  container to fade/rise its direct children in one after another instead
+  of all at once — e.g. a grid of cards. Same no-JS-safe contract as
+  `.reveal` above: nothing hides unless html.js-reveal is present, and
+  prefers-reduced-motion's blanket `* { transition: none }` rule already
+  neutralises the transition-delay ladder below.
+*/
+.stagger > * {
+  transition:
+    opacity var(--duration-reveal) var(--ease-out-expo),
+    transform var(--duration-reveal) var(--ease-out-expo);
+  will-change: opacity, transform;
+}
+
+html.js-reveal [data-visible='false'] .stagger > *,
+html.js-reveal .stagger[data-visible='false'] > * {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+html.js-reveal [data-visible='true'] .stagger > *,
+html.js-reveal .stagger[data-visible='true'] > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.stagger > *:nth-child(1) {
+  transition-delay: 0ms;
+}
+.stagger > *:nth-child(2) {
+  transition-delay: 60ms;
+}
+.stagger > *:nth-child(3) {
+  transition-delay: 120ms;
+}
+.stagger > *:nth-child(4) {
+  transition-delay: 180ms;
+}
+.stagger > *:nth-child(5) {
+  transition-delay: 240ms;
+}
+.stagger > *:nth-child(6) {
+  transition-delay: 300ms;
+}
+.stagger > *:nth-child(7) {
+  transition-delay: 360ms;
+}
+.stagger > *:nth-child(8) {
+  transition-delay: 420ms;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: var(--radius-control);
+  font-size: 15px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-family: inherit;
+  text-decoration: none;
+  transition:
+    background-color var(--duration-control) ease,
+    border-color var(--duration-control) ease,
+    transform var(--duration-control) ease;
+}
+
+.btn-primary {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+.btn-primary:hover {
+  background: var(--color-accent-hover);
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+.btn-ghost-light {
+  background: transparent;
+  color: #f6f4ee;
+  border-color: var(--color-panel-line);
+}
+
+.btn-ghost-light:hover {
+  border-color: #f6f4ee;
+}
+
+.btn-ghost-dark {
+  background: transparent;
+  color: var(--color-ink);
+  border-color: var(--color-line);
+}
+
+.btn-ghost-dark:hover {
+  border-color: var(--color-ink);
+}
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  transition:
+    transform var(--duration-control) var(--ease-out-expo),
+    box-shadow var(--duration-control) var(--ease-out-expo),
+    border-color var(--duration-control) ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px -20px rgb(20 24 28 / 28%);
+  border-color: var(--color-accent);
+}
+
+.chip {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--color-line);
+  color: var(--color-ink-soft);
+  display: inline-block;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+.section {
+  padding: 56px 24px;
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding: 88px 40px;
+  }
+}
+
+.section--alt {
+  background: var(--color-ground-alt);
+}
+
+.section-inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+}
+
+.hero__actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.section-intro {
+  max-width: 640px;
+  margin-bottom: 48px;
+}
+
+.section-intro h2 {
+  font-size: 34px;
+  margin: 14px 0 12px;
+  font-weight: 700;
+}
+
+.section-intro p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-ink-soft);
+}
+
+/* --color-accent doesn't clear 4.5:1 against these light section
+   backgrounds; --color-accent-text is the same hue, darkened to pass. */
+.section-intro .eyebrow {
+  color: var(--color-accent-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .reveal[data-visible='false'] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

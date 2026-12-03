@@ -1,0 +1,88 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import RichTextBlock from '../components/blocks/RichTextBlock.astro';
+import FeatureGridBlock from '../components/blocks/FeatureGridBlock.astro';
+import GalleryBlock from '../components/blocks/GalleryBlock.astro';
+import CtaBlock from '../components/blocks/CtaBlock.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  eyebrow?: string;
+  headline: string;
+  intro: string;
+  blocks: CollectionEntry<'landing'>['data']['blocks'];
+  /** Only ever true under `npm run dev` — draft pages are not built for production. */
+  draft?: boolean;
+  ctaHeading?: string;
+  ctaBody?: string;
+}
+
+const {
+  title,
+  description,
+  eyebrow,
+  headline,
+  intro,
+  blocks,
+  draft = false,
+  ctaHeading,
+  ctaBody,
+} = Astro.props;
+
+// `||`, not a destructuring default: Keystatic can save a cleared optional
+// field as an empty string, which a default would not replace.
+const closingHeading = ctaHeading || 'Ready to talk through your requirements?';
+const closingBody = ctaBody || 'Reach out to our engineering team.';
+
+const trail = [{ label: 'Home', href: '/' }, { label: headline }];
+---
+
+<BaseLayout title={title} description={description}>
+  <Breadcrumbs trail={trail} />
+  {draft && (
+    <p class="draft-banner font-mono" role="note">
+      Draft — not published. This page is only built while you run the site locally.
+    </p>
+  )}
+  <PageHero eyebrow={eyebrow} heading={headline} intro={intro}>
+    <div class="hero__actions">
+      <a href="/contact/" class="btn btn-primary">
+        Talk to an engineer
+      </a>
+      <a href="/projects/" class="btn btn-ghost-light">
+        View our projects
+      </a>
+    </div>
+  </PageHero>
+
+  {blocks.map((block) => {
+    switch (block.type) {
+      case 'richText':
+        return <RichTextBlock {...block} />;
+      case 'featureGrid':
+        return <FeatureGridBlock {...block} />;
+      case 'gallery':
+        return <GalleryBlock {...block} />;
+      case 'cta':
+        return <CtaBlock {...block} />;
+    }
+  })}
+
+  <CtaBand heading={closingHeading} body={closingBody} />
+</BaseLayout>
+
+<style>
+  .draft-banner {
+    margin: 0;
+    padding: 10px 24px;
+    font-size: 12px;
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+    text-align: center;
+  }
+</style>

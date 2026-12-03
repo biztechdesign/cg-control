@@ -1,0 +1,103 @@
+{
+  "title": "About | CG Controls",
+  "description": "Trusted provider of automation solutions \u2014 Dublin, Cork and Wexford offices, Siemens and Cognex certified.",
+  "heroEyebrow": "About CG Controls",
+  "heroHeading": "Trusted provider of automation solutions.",
+  "heroIntro": "Proud to be 100% Irish owned, working within Ireland and around the world to deliver excellence in various manufacturing industries including Pharma, Medical Devices, and Food & Beverage. Our expertise has helped to improve productivity, quality, and compliance for all of our clients.",
+  "valuesEyebrow": "How we work",
+  "valuesHeading": "Four things that don't change project to project.",
+  "values": [
+    {
+      "title": "Expertise",
+      "detail": "We maintain a highly skilled and diverse team capable of dealing with all aspects of modern automation systems, continually upskilled and certified on the core technologies we offer clients."
+    },
+    {
+      "title": "Collaborative",
+      "detail": "We hire industry and technology specialists with specific experience to work alongside clients \u2014 proactively reaching out in a consulting capacity, troubleshooting problems and sharing best practices."
+    },
+    {
+      "title": "Customer Focus",
+      "detail": "Our aim is to quickly become familiar with each client's operations, procedures and challenges, and identify practical solutions that help them reach their goals."
+    },
+    {
+      "title": "Global Support",
+      "detail": "We leverage partnerships with global industry-leading technology suppliers like Siemens and Cognex to offer tailor-made, complete solutions in automation, drives and machine vision technology."
+    }
+  ],
+  "partnersEyebrow": "Partners & certifications",
+  "partnersHeading": "Real, current credentials.",
+  "partnersIntro": "Pulled together in one place for the first time \u2014 previously scattered one-per-page across the site, with no single \"why trust us\" summary.",
+  "certifications": [
+    {
+      "text": "Only certified Siemens Solution Partner in Ireland for WinCC",
+      "logo": "siemens"
+    },
+    {
+      "text": "Certified F&B Industry Solutions Partner for Siemens",
+      "logo": "siemens"
+    },
+    {
+      "text": "Cognex Certified System Integrator (CSI)",
+      "logo": "cognex"
+    }
+  ],
+  "reasonsEyebrow": "Why CG Controls",
+  "reasonsHeading": "Automation you can trust",
+  "reasons": [
+    {
+      "n": "01",
+      "title": "Customer-centric Approach",
+      "detail": "In-depth knowledge of industry operations, procedures and challenges allow us to provide more efficient & effective solutions."
+    },
+    {
+      "n": "02",
+      "title": "Recognised Technology Partners",
+      "detail": "We're partnered with Siemens and Cognex, bringing you the latest technology in automation and machine vision systems."
+    },
+    {
+      "n": "03",
+      "title": "Extensive Industry Experience",
+      "detail": "With over 30 years experience in industrial automation, CG Controls has successfully commissioned automation solutions across many of the leading industrial companies in Ireland and across the world."
+    },
+    {
+      "n": "04",
+      "title": "Technical Expertise",
+      "detail": "With an expanding team of experienced engineering specialists, CG Controls has a broad range of expertise in industrial automation, machine vision, validation, and security services."
+    },
+    {
+      "n": "05",
+      "title": "Customised Support",
+      "detail": "We are committed to understanding and supporting our clients' needs by providing tailored services to fit individual needs."
+    },
+    {
+      "n": "06",
+      "title": "Flexible and Responsive",
+      "detail": "With multiple offices around Ireland, and an expanding team, we pride ourselves on a fast, reliable service that is flexible to our clients' needs."
+    }
+  ],
+  "offices": [
+    {
+      "heading": "Dublin (Head office)",
+      "addressLines": ["Unit 10D Nutgrove Office Park", "Rathfarnham, Dublin 14, D14 F258"],
+      "phones": [],
+      "mapQuery": "Unit 10D Nutgrove Office Park Rathfarnham Dublin 14 D14 F258"
+    },
+    {
+      "heading": "Cork",
+      "addressLines": ["Unit 11, Ballyrasna Business Park", "Little Island, Cork, T45 AY18"],
+      "phones": [],
+      "mapQuery": "Unit 11 Ballyrasna Business Park Little Island Cork T45 AY18"
+    },
+    {
+      "heading": "Wexford",
+      "addressLines": ["Unit 9D Ardcavan Business Park", "Ardcavan, Wexford, Y35 A8DH"],
+      "phones": [],
+      "mapQuery": "Unit 9D Ardcavan Business Park Ardcavan Wexford Y35 A8DH"
+    }
+  ],
+  "teamEyebrow": "Team & careers",
+  "teamHeading": "Content needed from CG Controls.",
+  "teamBody": "The live site has no team bios, headcount breakdown, or careers content to draw from \u2014 this section needs real input (team photos/bios, open roles if any) before launch. Not filled with placeholder people or invented quotes.",
+  "ctaHeading": "Want to work with us?",
+  "ctaBody": "Reach out to our engineering team."
+}

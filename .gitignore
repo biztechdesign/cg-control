@@ -1,0 +1,26 @@
+# build output
+dist/
+.astro/
+.wrangler/
+
+# public/_redirects must NOT exist: @astrojs/cloudflare writes dist/client/_redirects
+# itself from `redirectMap` in astro.config.mjs, and a second copy here produced
+# "Duplicate rule" errors that made `wrangler deploy` fail. Kept ignored on purpose.
+public/_redirects
+
+# dependencies
+node_modules/
+
+# environment variables
+.env
+.env.production
+
+# macOS
+.DS_Store
+
+# logs
+npm-debug.log*
+
+# editor
+.vscode/*
+!.vscode/extensions.json

@@ -1,0 +1,35 @@
+{
+  "ctaLabel": "Talk to an engineer",
+  "navItems": [
+    {
+      "label": "Services",
+      "href": "/services/",
+      "childrenSource": "services"
+    },
+    {
+      "label": "Industries",
+      "href": "/industries/",
+      "childrenSource": "industries"
+    },
+    {
+      "label": "Products",
+      "href": "/products/",
+      "childrenSource": "products"
+    },
+    {
+      "label": "Projects",
+      "href": "/projects/",
+      "childrenSource": "none"
+    },
+    {
+      "label": "About",
+      "href": "/about/",
+      "childrenSource": "none"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/",
+      "childrenSource": "none"
+    }
+  ]
+}

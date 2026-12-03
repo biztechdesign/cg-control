@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+import IconArrow from '@material-symbols/svg-400/outlined/arrow_forward.svg';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+
+// Newest first. No real posts exist yet (see CLAUDE.md — this collection
+// shipped empty on purpose, not backfilled with invented announcements),
+// so the empty state below is the real, expected state until CG Controls
+// has something to publish.
+const posts = (
+  await getCollection('news', (entry) => !(import.meta.env.PROD && entry.data.draft))
+).sort((a, b) => b.data.date.localeCompare(a.data.date));
+---
+
+<BaseLayout
+  title="News | CG Controls"
+  description="Updates, announcements and industry news from CG Controls."
+>
+  <PageHero
+    eyebrow="Updates"
+    heading="News."
+    intro="Announcements and industry updates from CG Controls."
+  />
+
+  <section class="section section--alt">
+    <div class="section-inner">
+      <h2 class="visually-hidden">All news posts</h2>
+      {posts.length === 0 ? (
+        <p class="empty-state">No news yet — check back soon.</p>
+      ) : (
+        <div class="info-grid info-grid--3 stagger">
+          {posts.map((post) => (
+            <a href={`/news/${post.id}/`} class="card info-card">
+              <span class="font-mono info-card__meta">{post.data.date}</span>
+              <h3>{post.data.headline}</h3>
+              <p>{post.data.summary}</p>
+              <IconArrow
+                aria-hidden="true"
+                class="card-arrow"
+                width={20}
+                height={20}
+                fill="currentColor"
+              />
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>

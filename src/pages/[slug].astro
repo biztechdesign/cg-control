@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import LandingPageLayout from '../layouts/LandingPageLayout.astro';
+
+// Serves the block-based `landing` collection at /<slug>/. Real routes
+// (about, contact, services/…, etc.) always win over this dynamic route, so
+// a landing slug that matches one would be silently unreachable — the build
+// refuses that up front via scripts/check-content.mjs (`npm run content:check`).
+//
+// Draft pages are built under `astro dev` so they can be previewed with a
+// banner, and left out of every production build (and therefore the sitemap).
+export async function getStaticPaths() {
+  const entries = await getCollection(
+    'landing',
+    (entry) => !(import.meta.env.PROD && entry.data.draft),
+  );
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+---
+
+<LandingPageLayout
+  title={data.title}
+  description={data.description}
+  eyebrow={data.eyebrow}
+  headline={data.headline}
+  intro={data.intro}
+  blocks={data.blocks}
+  draft={data.draft}
+  ctaHeading={data.ctaHeading}
+  ctaBody={data.ctaBody}
+/>

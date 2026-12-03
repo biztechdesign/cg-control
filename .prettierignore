@@ -1,0 +1,6 @@
+# Keystatic owns the layout of content JSON: every save from the admin rewrites
+# the whole file in its own formatting (key order, multi-line arrays, unescaped
+# unicode, moved images), which Prettier would flag on every editor pull request.
+# `npm run content:check` validates these files instead (schemas, links, slugs,
+# image files, titles). Code, config and docs are still checked by Prettier.
+src/content/**/*.json

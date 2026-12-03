@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import NewsPostLayout from '../../layouts/NewsPostLayout.astro';
+
+// Same draft-excluded-from-production pattern as the landing collection
+// (src/pages/[slug].astro) — a post can be written and previewed under
+// `npm run dev` before it's ready to publish.
+export async function getStaticPaths() {
+  const entries = await getCollection(
+    'news',
+    (entry) => !(import.meta.env.PROD && entry.data.draft),
+  );
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+---
+
+<NewsPostLayout
+  title={data.title}
+  description={data.description}
+  date={data.date}
+  headline={data.headline}
+  summary={data.summary}
+  body={data.body}
+  image={data.image?.image}
+  imageAlt={data.image?.alt}
+  imageCaption={data.image?.caption}
+/>

@@ -1,0 +1,9 @@
+{
+  "draft": true,
+  "title": "[ TODO: page title, 60 characters max ] | CG Controls",
+  "description": "[ TODO: meta description, 50-160 characters ]",
+  "date": "[ TODO: publish date, e.g. 2026-01-15 ]",
+  "headline": "[ TODO: post headline ]",
+  "summary": "[ TODO: one-sentence teaser shown on /news/ ]",
+  "body": "[ TODO: first paragraph ]\n\n[ TODO: second paragraph — a blank line starts a new paragraph. Plain text, with the small safe subset in src/lib/richtext.ts: [label](https://... or /path/ or mailto:), `code`, **bold**. No other HTML/Markdown. ]"
+}

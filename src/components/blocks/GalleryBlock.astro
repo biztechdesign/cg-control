@@ -1,0 +1,30 @@
+---
+import type { ImageMetadata } from 'astro';
+import MediaGallery from '../MediaGallery.astro';
+
+interface Item {
+  image: ImageMetadata;
+  alt: string;
+  caption?: string;
+  category?: string;
+}
+
+interface Props {
+  variant?: 'default' | 'alt';
+  eyebrow?: string;
+  heading: string;
+  items: Item[];
+}
+
+const { variant = 'default', eyebrow, heading, items } = Astro.props;
+---
+
+<section class:list={['section', { 'section--alt': variant === 'alt' }]}>
+  <div class="reveal section-inner" data-reveal="block" data-visible="false">
+    <div class="section-intro">
+      {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+      <h2>{heading}</h2>
+    </div>
+    <MediaGallery items={items} />
+  </div>
+</section>

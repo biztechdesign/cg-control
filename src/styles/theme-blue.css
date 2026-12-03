@@ -1,0 +1,698 @@
+/*
+  "Blue" theme: the CG Controls brand palette, type scale, header, footer,
+  buttons and brand-mark treatment first built for the home page.
+
+  Applied sitewide by BaseLayout. Rules outrank the base styles by
+  specificity (`html:root`, `body ...`), never by source order.
+*/
+
+/*
+  Home page palette, taken from the CG Controls logo (blue #0A6FA6 family)
+  instead of the placeholder logo's orange. The page alternates light and
+  deep-navy bands on purpose, so it pins these values in BOTH color
+  schemes — the sitewide dark mode made every band the same near-black.
+  `html:root` (0,1,1) outranks tokens.css's `:root` (0,1,0) in either
+  scheme regardless of stylesheet order.
+
+  Contrast (WCAG 2.2 AA, measured): ink on ground 16.9:1, ink-soft on
+  ground 7.4:1 / ground-alt 6.9:1, accent-text (#0a6fa6) on white 5.4:1,
+  white on accent 5.4:1, brand-bright (#3bb0ea) on deep 7.0:1.
+*/
+html:root {
+  color-scheme: light;
+  --color-ground: #fff;
+  --color-ground-alt: #f2f5f8;
+  --color-ground-rgb: 255 255 255;
+  --color-ink: #0e1a24;
+  --color-ink-soft: #4a5865;
+  --color-line: #dde4eb;
+  --color-surface: #fff;
+  --color-accent: #0a6fa6;
+  --color-accent-hover: #085a87;
+  --color-accent-ink: #fff;
+  --color-accent-text: #0a6fa6;
+  --color-panel: #0a1f30;
+  --color-panel-2: #102b40;
+  --color-panel-line: rgb(255 255 255 / 10%);
+  --color-footer: #071622;
+  --brand-bright: #3bb0ea;
+
+  /* Headings use the body family (IBM Plex Sans) instead of Space
+             Grotesk, whose quirky letterforms read as tech-startup rather than
+             industrial engineering. To revert, delete this one line. */
+  --font-display: 'IBM Plex Sans', system-ui, sans-serif;
+
+  /* Type scale: one size per heading level, used by every section. */
+  /* H1 38-64px and H2 30-42px are fluid (no breakpoint jump); H3 20px. */
+  --type-h1: clamp(2.375rem, 4.6vw, 4rem);
+  --type-h2: clamp(1.875rem, 3vw, 2.625rem);
+  --type-h3: 1.25rem;
+  --type-stat: clamp(2.5rem, 3.6vw, 3.25rem);
+
+  /* Material Symbols arrow_forward, as a mask image for CSS-drawn arrows. */
+  --icon-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z'/%3E%3C/svg%3E");
+}
+
+/* Extra `body` + [data-site-header] weight outranks SiteHeader's own
+   attribute-scoped rules (.site-header[data-astro-cid-…][data-scrolled]). */
+body .site-header[data-site-header],
+body .site-header[data-site-header][data-scrolled='true'] {
+  background: #fff;
+}
+
+/* Header content (logo → CTA) spans the same 1320px as the page sections:
+   the bar's side padding sits outside --content-max instead of inside it,
+   matching how the sections pad outside their .section-inner. */
+body .site-header[data-site-header] .site-header__bar {
+  box-sizing: content-box;
+}
+
+/* The dark-mode light plate behind the logo isn't needed on a white bar. */
+body .site-header[data-site-header] .site-header__logo {
+  padding: 0;
+  background: none;
+}
+
+body .site-header[data-site-header] .site-header__logo img {
+  height: 42px;
+}
+
+@media (max-width: 420px) {
+  body .site-header[data-site-header] .site-header__logo img {
+    height: 34px;
+  }
+}
+
+/* ---------- Header menu  ---------- */
+
+/* Even spacing: dropdown triggers and plain links used different padding
+   (12px vs 4px), so "Projects News About Contact" sat visibly tighter
+   than "Services Industries Products". */
+body .site-header[data-site-header] .site-header__nav {
+  gap: 4px;
+}
+
+body .site-header[data-site-header] .site-header__nav .nav-link {
+  position: relative;
+  padding: 10px 12px;
+  transition: color var(--duration-control) ease;
+}
+
+/* Hover / open state: brand blue plus an underline that draws in. */
+body .site-header[data-site-header] .site-header__nav .nav-link::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 2px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-control) var(--ease-out-expo);
+}
+
+body .site-header[data-site-header] .site-header__nav .nav-link:hover,
+body .site-header[data-site-header] .site-header__nav .nav-link[aria-expanded='true'] {
+  color: var(--color-accent);
+}
+
+body .site-header[data-site-header] .site-header__nav .nav-link:hover::after,
+body .site-header[data-site-header] .site-header__nav .nav-link[aria-expanded='true']::after {
+  transform: scaleX(1);
+}
+
+/* Dropdown panel. Sits just below the header bar (it used to start 8px
+   inside it), with a short fade-and-rise each time it opens. */
+body .site-header[data-site-header] .mega__panel {
+  top: calc(100% + 26px);
+  min-width: 292px;
+  padding: 8px;
+  border-radius: 14px;
+  box-shadow:
+    0 2px 6px rgb(14 26 36 / 6%),
+    0 28px 48px -22px rgb(14 26 36 / 40%);
+  animation: mega-in 0.22s var(--ease-out-expo);
+}
+
+@keyframes mega-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+/* Invisible bridge over the gap between a menu item and its panel, so
+   the pointer never "leaves" the menu on the way down. */
+body .site-header[data-site-header] .mega__panel::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -28px;
+  height: 28px;
+}
+
+body .site-header[data-site-header] .mega__panel-link,
+body .site-header[data-site-header] .mega__panel-all {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 12px;
+  font-size: 15px;
+  transition:
+    background-color var(--duration-control) ease,
+    color var(--duration-control) ease;
+}
+
+body .site-header[data-site-header] .mega__panel-all {
+  padding-bottom: 13px;
+  border-radius: 8px 8px 0 0;
+}
+
+/* Each row carries an arrow: always shown on the "All …" row, sliding in
+   on hover for the rest. */
+body .site-header[data-site-header] .mega__panel-link::after,
+body .site-header[data-site-header] .mega__panel-all::after {
+  content: '';
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  -webkit-mask: var(--icon-arrow) center / contain no-repeat;
+  mask: var(--icon-arrow) center / contain no-repeat;
+  transition:
+    opacity var(--duration-control) ease,
+    transform var(--duration-control) var(--ease-out-expo);
+}
+
+body .site-header[data-site-header] .mega__panel-link::after {
+  opacity: 0;
+  transform: translateX(-6px);
+}
+
+body .site-header[data-site-header] .mega__panel-link:hover,
+body .site-header[data-site-header] .mega__panel-all:hover {
+  background: rgb(10 111 166 / 8%);
+  color: var(--color-accent);
+}
+
+body .site-header[data-site-header] .mega__panel-link:hover::after {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+body .site-header[data-site-header] .mega__panel-all:hover::after {
+  transform: translateX(3px);
+}
+
+/* Compact header for small laptops and landscape tablets. The real logo
+   is wider than the placeholder it replaced, so at these widths the logo,
+   menu and button no longer fit at full size: the button text wrapped onto
+   three lines and the logo touched the menu. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  body .site-header[data-site-header] .site-header__logo img {
+    height: 34px;
+  }
+
+  body .site-header[data-site-header] .site-header__nav {
+    gap: 0;
+  }
+
+  body .site-header[data-site-header] .site-header__nav .nav-link {
+    padding: 10px 7px;
+    font-size: 14.5px;
+  }
+
+  body .site-header[data-site-header] .site-header__nav .nav-link::after {
+    left: 7px;
+    right: 7px;
+  }
+
+  body .site-header[data-site-header] .site-header__cta {
+    padding: 11px 16px;
+    font-size: 14.5px;
+    white-space: nowrap;
+  }
+
+  body .site-header[data-site-header] .site-header__cta::after {
+    content: none;
+  }
+}
+
+/* ---------- Buttons  ---------- */
+
+/* Global (not scoped) so the header's "Talk to an engineer" button gets
+   the same behaviour as the hero and CTA-band buttons. `body` prefix
+   outranks global.css's .btn rules. */
+body .btn {
+  transition:
+    background-color var(--duration-control) ease,
+    border-color var(--duration-control) ease,
+    box-shadow var(--duration-control) ease,
+    transform var(--duration-control) var(--ease-out-expo);
+}
+
+/* Primary: always carries an arrow (Material Symbols arrow_forward), so
+   hover can move it without changing the button's width. */
+body .btn-primary::after {
+  content: '';
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  -webkit-mask: var(--icon-arrow) center / contain no-repeat;
+  mask: var(--icon-arrow) center / contain no-repeat;
+  transition: transform var(--duration-control) var(--ease-out-expo);
+}
+
+/* Lift, coloured glow underneath, arrow nudges forward. The glow uses
+   --color-accent, so it is brand blue on light sections and the lighter
+   blue inside the navy bands. */
+body .btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 26px -12px color-mix(in srgb, var(--color-accent) 80%, transparent);
+}
+
+body .btn-primary:hover::after {
+  transform: translateX(4px);
+}
+
+body .btn-primary:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: none;
+}
+
+/* Ghost buttons: fill softly and pick up the accent border. */
+body .btn-ghost-light:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand-bright);
+  background: rgb(59 176 234 / 12%);
+}
+
+body .btn-ghost-dark:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-accent);
+  background: rgb(10 111 166 / 6%);
+  color: var(--color-accent-text);
+}
+
+body .btn-ghost-light:active,
+body .btn-ghost-dark:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* ---------- Bands, cards and the brand mark ---------- */
+
+/* Faint engineering grid — the page's one signature texture (hero, CTA,
+   project placeholders), echoing drafting paper and HMI screens. */
+.hero,
+.service-hero,
+.projects-grid__image {
+  --grid-line: rgb(120 190 235 / 7%);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Deep navy bands: brighter blue for anything accent-coloured, so it
+   keeps contrast against the dark ground (7:1 for --brand-bright). */
+.hero,
+.service-hero,
+.section--deep {
+  --color-accent: var(--brand-bright);
+  --color-accent-text: var(--brand-bright);
+  --color-accent-hover: #67c4f0;
+  --color-accent-ink: #06141f;
+}
+
+.card-arrow {
+  display: inline-block;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--color-accent-text);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity var(--duration-control) ease,
+    transform var(--duration-control) var(--ease-out-expo);
+}
+
+svg.card-arrow {
+  display: block;
+  flex-shrink: 0;
+}
+
+a:hover .card-arrow,
+a:focus-visible .card-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* The CG Controls "C" mark recurs down the page in two roles: a small
+   one opening every section label, and a large faint one anchored in
+   each navy band. It is drawn as a CSS mask over the real logo file, so
+   it takes whatever colour its context gives it and is never redrawn. */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.eyebrow::before {
+  content: '';
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  -webkit-mask: url('../assets/home/cg-mark-mask.png') center / contain no-repeat;
+  mask: url('../assets/home/cg-mark-mask.png') center / contain no-repeat;
+}
+
+/* Large mark: the logo split into two layers cut from the same file (see
+   src/assets/home/cg-mark-outer.png / -inner.png, both re-centred on the
+   rings' shared centre). The outer ring turns slowly one way and the inner
+   ring the other (the sphere is round, so it reads as still). The sitewide prefers-reduced-motion rule stops it. */
+.brand-mark {
+  position: absolute;
+  aspect-ratio: 1;
+  opacity: 0.09;
+  pointer-events: none;
+}
+
+.brand-mark::before,
+.brand-mark::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #6fcdf7, #0a6fa6);
+}
+
+.brand-mark::before {
+  -webkit-mask: url('../assets/home/cg-mark-outer.png') center / contain no-repeat;
+  mask: url('../assets/home/cg-mark-outer.png') center / contain no-repeat;
+  animation: brand-mark-turn 48s linear infinite;
+  will-change: transform;
+}
+
+.brand-mark::after {
+  -webkit-mask: url('../assets/home/cg-mark-inner.png') center / contain no-repeat;
+  mask: url('../assets/home/cg-mark-inner.png') center / contain no-repeat;
+  animation: brand-mark-turn 36s linear infinite reverse;
+  will-change: transform;
+}
+
+@keyframes brand-mark-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Shared type scale for section headings ---------- */
+
+body .section-intro {
+  max-width: 720px;
+}
+
+body .section-intro h2 {
+  font-size: var(--type-h2);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+body .section-intro p {
+  text-wrap: pretty;
+}
+
+/* Text-only sections on inner pages: heading on the left, body on the
+   right, so a single paragraph does not leave half the row empty. */
+@media (min-width: 900px) {
+  body .section-intro--split {
+    max-width: none;
+    margin-bottom: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    column-gap: 72px;
+    align-items: start;
+  }
+
+  body .section-intro--split .eyebrow {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  body .section-intro--split h2 {
+    grid-column: 1;
+    margin-bottom: 0;
+  }
+
+  body .section-intro--split p {
+    grid-column: 2;
+    margin: 14px 0 0;
+    font-size: 17px;
+    line-height: 1.65;
+    max-width: 64ch;
+  }
+}
+
+/* Breadcrumbs: side padding outside --content-max (as on the header bar),
+   so the trail starts at the same left edge as the logo and the content. */
+body .breadcrumbs {
+  box-sizing: content-box;
+}
+
+/* Every section title carries the same label: CG mark + short mono text.
+   Labels outside .section-intro take the same colour as those inside it. */
+body .section .eyebrow {
+  color: var(--color-accent-text);
+}
+
+/* ---------- Text bands (heading + one paragraph) on inner pages ---------- */
+
+/* Two deliberately different treatments, so a page with both never shows
+   the same block twice:
+   - "alt" variant: a deep-navy band with the engineering grid and the
+     turning CG mark; heading left, paragraph in a glass panel on the right.
+   - default variant: an open, editorial block on white; the title runs
+     wide, and the paragraph sits under a ruled line as one large lead
+     statement (never split into columns: a single short paragraph breaks
+     mid-sentence across them).
+   The navy band also breaks up the run of light sections mid-page. */
+body .text-band {
+  position: relative;
+  overflow: hidden;
+}
+
+body .text-band .section-inner {
+  position: relative;
+}
+
+body .text-band .section-intro {
+  margin-bottom: 0;
+}
+
+/* --- deep variant: split, glass panel --- */
+
+body .text-band--deep {
+  --grid-line: rgb(120 190 235 / 7%);
+  background-color: var(--color-panel);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+  color: #eef4f8;
+}
+
+body .text-band--deep .section-intro h2 {
+  color: #fff;
+}
+
+body .text-band--deep .section-intro p {
+  margin: 20px 0 0;
+  padding: 28px 32px;
+  border-radius: 4px 16px 16px 4px;
+  border-left: 3px solid var(--color-accent);
+  background: rgb(255 255 255 / 6%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 10%);
+  color: #c9d6e2;
+  font-size: 17px;
+  line-height: 1.7;
+  backdrop-filter: blur(2px);
+}
+
+body .text-band__mark {
+  width: min(520px, 100vw);
+  right: -150px;
+  top: 50%;
+  translate: 0 -50%;
+  opacity: 0.1;
+}
+
+/* In the split layout the label is a grid row of its own, which sits 4px
+   closer to the title than an inline label does; even that out so every
+   title on the page has the same 18px gap under its label. */
+@media (min-width: 900px) {
+  body .text-band--deep .section-intro--split h2,
+  body .text-band--deep .section-intro--split p {
+    margin-top: 18px;
+  }
+}
+
+/* --- light variant: stacked, ruled, large lead paragraph --- */
+
+body .text-band--light {
+  background:
+    radial-gradient(42% 90% at 100% 0%, rgb(10 111 166 / 8%), transparent 72%), var(--color-ground);
+}
+
+/* Undo the split grid: label, wide title, then the text block below. */
+body .text-band--light .section-intro--split {
+  display: block;
+  max-width: none;
+}
+
+body .text-band--light .section-intro--split h2 {
+  max-width: 22ch;
+}
+
+body .text-band--light .section-intro p {
+  position: relative;
+  max-width: none;
+  margin: 36px 0 0;
+  padding: 36px 0 0;
+  border-top: 1px solid var(--color-line);
+  color: var(--color-ink);
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+/* Brand-blue segment at the start of the rule, as on the benefits list. */
+body .text-band--light .section-intro p::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 64px;
+  height: 2px;
+  background: var(--color-accent);
+}
+
+@media (min-width: 900px) {
+  body .text-band--light .section-intro--split h2 {
+    max-width: none;
+    margin-top: 18px;
+  }
+
+  /* Text on the left, the brand graphic on the right to balance it. */
+  body .text-band--light .section-inner {
+    display: grid;
+    /* 60 / 40: the text block and the graphic end up the same height
+       (about 330px), so the row reads as two equal halves, centred on
+       each other, instead of a tall graphic beside a short text block. */
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    column-gap: 80px;
+    align-items: center;
+  }
+}
+
+/* Below the two-column breakpoint the graphic sits under the text. */
+body .text-band__art {
+  margin-top: 48px;
+}
+
+@media (min-width: 900px) {
+  body .text-band__art {
+    margin-top: 0;
+  }
+}
+
+/* ---------- Closing call to action ---------- */
+
+/* A brand-blue card on a light band, rather than a full-width navy band:
+   the footer below is navy too, and the two used to read as one dark
+   block. The light gap around the card is what separates them. Styled
+   here once for every themed page. */
+body .cta-band {
+  padding: 56px 24px 72px;
+  background: var(--color-ground);
+}
+
+body .cta-band__inner {
+  /* White button on the blue card: the buttons read these three tokens. */
+  --color-accent: #fff;
+  --color-accent-hover: #e6f3fb;
+  --color-accent-ink: #0a4f77;
+  --grid-line: rgb(255 255 255 / 7%);
+  position: relative;
+  overflow: hidden;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 64px 24px;
+  border-radius: 28px;
+  text-align: center;
+  color: #fff;
+  background-color: #0a6fa6;
+  background-image:
+    radial-gradient(60% 120% at 50% 0%, rgb(111 205 247 / 35%), transparent 70%),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(135deg, #0b7ab6 0%, #0a6fa6 45%, #084e78 100%);
+  background-size:
+    auto,
+    40px 40px,
+    40px 40px,
+    auto;
+  box-shadow: 0 40px 70px -40px rgb(10 79 119 / 70%);
+}
+
+body .cta-band__inner > :not(.brand-mark) {
+  position: relative;
+}
+
+body .cta-band__inner h2 {
+  max-width: 28ch;
+  margin: 0 auto 16px;
+  font-size: var(--type-h2);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  color: #fff;
+  text-wrap: balance;
+}
+
+body .cta-band__inner p {
+  margin: 0 0 32px;
+  font-size: 17px;
+  color: rgb(255 255 255 / 88%);
+  text-wrap: pretty;
+}
+
+/* The turning CG mark, in white, anchored to the card's left edge. */
+body .cta-band__mark {
+  width: min(460px, 100vw);
+  left: -130px;
+  top: 50%;
+  translate: 0 -50%;
+  opacity: 0.12;
+}
+
+body .cta-band__mark::before,
+body .cta-band__mark::after {
+  background: #fff;
+}
+
+@media (min-width: 768px) {
+  body .cta-band {
+    padding: 72px 40px 96px;
+  }
+
+  body .cta-band__inner {
+    padding: 88px 48px;
+  }
+}

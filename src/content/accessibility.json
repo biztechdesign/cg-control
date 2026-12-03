@@ -1,0 +1,34 @@
+{
+  "title": "Accessibility Statement | CG Controls",
+  "description": "CG Controls' commitment to WCAG 2.2 AA accessibility, how to report an issue, and when this was last audited.",
+  "eyebrow": "Legal",
+  "heading": "Accessibility Statement",
+  "lastUpdated": "Last audited: [ DATE TO BE CONFIRMED ]",
+  "sections": [
+    {
+      "heading": "Our commitment",
+      "body": "CG Controls is committed to ensuring cgcontrols.ie conforms to [WCAG 2.2 Level AA](https://www.w3.org/TR/WCAG22/). This is a functional requirement of the site build, not an aspiration \u2014 it's checked automatically on every code change (axe-core in CI) and manually before launch (keyboard walkthrough, NVDA + Firefox, VoiceOver + Safari on iOS)."
+    },
+    {
+      "heading": "What that means in practice",
+      "listItems": [
+        "Semantic HTML landmarks, one `<h1>` per page, no skipped heading levels",
+        "Every function operable by keyboard, with a visible focus indicator",
+        "A skip-to-content link on every page",
+        "Inline SVG icons only \u2014 no icon fonts that expose ligature text to screen readers",
+        "Colour contrast meeting WCAG AA on every text/background pairing",
+        "All motion and animation disabled under your operating system's reduced-motion setting",
+        "Forms with visible labels, inline errors, and no CAPTCHA puzzle",
+        "Usable at 200% zoom and at 320px width without horizontal scrolling"
+      ]
+    },
+    {
+      "heading": "Known limitations",
+      "body": "This statement will be updated with any known issues once the Content & QA phase's full manual and automated audit is complete. Until then, treat conformance as \"built to the standard, not yet independently audited end to end.\""
+    },
+    {
+      "heading": "Reporting a problem",
+      "body": "If you encounter an accessibility barrier anywhere on this site, contact us at [info@cgcontrols.ie](mailto:info@cgcontrols.ie) \u2014 please include the page URL and, if you can, the assistive technology and browser you were using. We aim to respond within one business day."
+    }
+  ]
+}

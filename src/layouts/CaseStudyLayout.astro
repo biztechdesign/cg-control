@@ -1,0 +1,177 @@
+---
+import type { ImageMetadata } from 'astro';
+import BaseLayout from './BaseLayout.astro';
+import MediaGallery from '../components/MediaGallery.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  projectTitle: string;
+  sector: string;
+  client: string;
+  clientNote?: string;
+  year?: string;
+  location: string;
+  contractType: string;
+  summary: string;
+  requirements: string[];
+  technologies: string[];
+  outcome: string;
+  benefits: string[];
+  /** Real project documentation — CG Controls' own, migrated from their
+   * live site (see CLAUDE.md). Most case studies don't have one yet. */
+  diagramImage?: ImageMetadata;
+  diagramAlt?: string;
+  diagramCaption?: string;
+}
+
+const {
+  title,
+  description,
+  projectTitle,
+  sector,
+  client,
+  clientNote,
+  year,
+  location,
+  contractType,
+  summary,
+  requirements,
+  technologies,
+  outcome,
+  benefits,
+  diagramImage,
+  diagramAlt,
+  diagramCaption,
+} = Astro.props;
+
+const trail = [
+  { label: 'Home', href: '/' },
+  { label: 'Projects', href: '/projects/' },
+  { label: projectTitle },
+];
+
+// No publish date exists for any of these case studies on the live site
+// (the original audit flagged this too: "no date, no outcome figures") —
+// datePublished omitted rather than invented, not defaulted to today. Only
+// set it from a real, confirmed `year`, never guessed.
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: projectTitle,
+  description: summary,
+  about: sector,
+  author: { '@type': 'Organization', name: 'CG Controls Ltd.' },
+  publisher: { '@type': 'Organization', name: 'CG Controls Ltd.' },
+  ...(year ? { datePublished: year } : {}),
+};
+---
+
+<BaseLayout title={title} description={description}>
+  <Breadcrumbs trail={trail} />
+  <script type="application/ld+json" set:html={JSON.stringify(articleJsonLd)}></script>
+  <PageHero eyebrow={`Projects · ${sector}`} heading={projectTitle} intro={summary} />
+
+  <section class="meta-strip">
+    <div class="meta-strip__grid">
+      <div>
+        <span class="font-mono meta-strip__label">Client</span>
+        <p>{client}</p>
+        {clientNote && <p class="meta-strip__note">{clientNote}</p>}
+      </div>
+      {year && (
+        <div>
+          <span class="font-mono meta-strip__label">Year</span>
+          <p>{year}</p>
+        </div>
+      )}
+      <div>
+        <span class="font-mono meta-strip__label">Location</span>
+        <p>{location}</p>
+      </div>
+      <div>
+        <span class="font-mono meta-strip__label">Sector</span>
+        <p>{sector}</p>
+      </div>
+      <div>
+        <span class="font-mono meta-strip__label">Contract type</span>
+        <p>{contractType}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="reveal section-inner" data-reveal="requirements" data-visible="false">
+      <div class="section-intro">
+        <span class="eyebrow">Requirements &amp; challenges</span>
+        <h2>What the project had to solve.</h2>
+      </div>
+      <div class="solutions-grid stagger">
+        {requirements.map((r) => (
+          <div class="solution-tile">
+            <span class="solution-tile__dot" aria-hidden="true" />
+            <p>{r}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {diagramImage && (
+    <section class="section media-section">
+      <div class="reveal section-inner" data-reveal="media" data-visible="false">
+        <div class="section-intro">
+          <span class="eyebrow">Documentation</span>
+          <h2>System architecture.</h2>
+        </div>
+        <MediaGallery
+          items={[
+            {
+              image: diagramImage,
+              alt: diagramAlt ?? 'Project system architecture diagram',
+              caption: diagramCaption,
+              category: 'System architecture',
+            },
+          ]}
+        />
+      </div>
+    </section>
+  )}
+
+  <section class="section section--deep">
+    <div class="brand-mark brand-mark--industries" aria-hidden="true"></div>
+    <div class="reveal section-inner" data-reveal="technologies" data-visible="false">
+      <div class="section-intro">
+        <span class="eyebrow">Technologies</span>
+        <h2>What it was built with.</h2>
+      </div>
+      <div class="chip-row">
+        {technologies.map((t) => (
+          <span class="chip">{t}</span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="reveal section-inner" data-reveal="benefits" data-visible="false">
+      <div class="section-intro">
+        <span class="eyebrow">Outcome</span>
+        <h2>{outcome}</h2>
+      </div>
+      <div class="solutions-grid stagger">
+        {benefits.map((b) => (
+          <div class="solution-tile">
+            <span class="solution-tile__dot" aria-hidden="true" />
+            <p>{b}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand heading="Have a similar project?" body="Reach out to our engineering team." />
+</BaseLayout>

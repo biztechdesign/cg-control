@@ -1,0 +1,29 @@
+{
+  "order": 3,
+  "cardDetail": "Certified Siemens F&B Industry Solutions Partner.",
+  "title": "Food, Beverage & Dairy | CG Controls",
+  "description": "System integration for food and beverage manufacturers \u2014 a certified Siemens F&B Industry Solutions Partner.",
+  "eyebrow": "Industries \u00b7 Food, Beverage & Dairy",
+  "headline": "Food, Beverage & Dairy",
+  "intro": "As a system integrator recognised for specialised know-how in food and beverage, we understand the industry and its requirements \u2014 high cost sensitivity, high-volume and high-quality production targets. We design and implement solutions based on extensive industry experience, aiming to lower total cost of ownership while maximising quality and increasing flexibility.",
+  "solutions": [
+    "Milk spray dryer and filter automation including CIP, Siemens S7-300 and WinCC SCADA",
+    "Cream tempering and whey processing systems, Siemens S7-300 and WinCC SCADA",
+    "Soft drinks concentrate batching/manufacturing, RSView and SLC 5/05",
+    "FactoryLink to WinCC migration \u2014 plant-wide WinCC SCADA, 4 redundant servers, 50 clients",
+    "Line OEE / count-per-SKU ERP automation and integration",
+    "Plant SAP/MES interface",
+    "Effluent, treated water and boiler plant control",
+    "Automated bag seal verification"
+  ],
+  "certifications": ["Certified F&B Industry Solutions Partner (Siemens)"],
+  "media": [
+    {
+      "image": "images/wincc-scada-screen-industries-food-beverage-dairy.png",
+      "category": "SCADA & HMI",
+      "alt": "A real Siemens WinCC SCADA screen built by CG Controls, showing a process vessel diagram with live values and an alarm log",
+      "caption": "A WinCC SCADA screen built by CG Controls"
+    }
+  ],
+  "extraSections": []
+}

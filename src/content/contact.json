@@ -1,0 +1,26 @@
+{
+  "title": "Contact | CG Controls",
+  "description": "Contact CG Controls \u2014 Dublin, Cork and Wexford offices. Phone, email and enquiry form.",
+  "heroEyebrow": "Contact",
+  "heroHeading": "How to reach us.",
+  "heroIntro": "Reach out to our engineering team. Call, email, or use the form below.",
+  "formHeading": "Send us a message",
+  "offices": [
+    {
+      "heading": "Dublin (Head office)",
+      "addressLines": ["Unit 10D Nutgrove Office Park", "Rathfarnham, Dublin 14, D14 F258"],
+      "phones": ["+353 1 296 5075", "+353 87 978 9892"],
+      "email": "info@cgcontrols.ie"
+    },
+    {
+      "heading": "Cork",
+      "addressLines": ["Unit 11, Ballyrasna Business Park", "Little Island, Cork, T45 AY18"],
+      "phones": []
+    },
+    {
+      "heading": "Wexford",
+      "addressLines": ["Unit 9D Ardcavan Business Park", "Ardcavan, Wexford, Y35 A8DH"],
+      "phones": []
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+---
+import type { ImageMetadata } from 'astro';
+import IconVerified from '@material-symbols/svg-400/outlined/verified.svg';
+import IconSolution from '@material-symbols/svg-400/outlined/task_alt.svg';
+import BaseLayout from './BaseLayout.astro';
+import MediaGallery from '../components/MediaGallery.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+interface MediaItem {
+  image: ImageMetadata;
+  alt: string;
+  caption?: string;
+  category?: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  eyebrow: string;
+  headline: string;
+  intro: string;
+  solutions: string[];
+  certifications?: string[];
+  /** Real photography — CG Controls' own, migrated from their live site
+   * (see CLAUDE.md). Most industry pages don't have any yet. */
+  media?: MediaItem[];
+  /** Optional full-width banner photograph, as on service pages. */
+  heroImage?: ImageMetadata;
+}
+
+const {
+  title,
+  description,
+  eyebrow,
+  headline,
+  intro,
+  solutions,
+  certifications = [],
+  media = [],
+  heroImage,
+} = Astro.props;
+
+const trail = [
+  { label: 'Home', href: '/' },
+  { label: 'Industries', href: '/industries/' },
+  { label: headline },
+];
+---
+
+<BaseLayout title={title} description={description}>
+  <Breadcrumbs trail={trail} />
+  <PageHero eyebrow={eyebrow} heading={headline} intro={intro} image={heroImage}>
+    <div class="hero__actions">
+      <a href="/contact/" class="btn btn-primary">
+        Talk to an engineer
+      </a>
+      <a href="/projects/" class="btn btn-ghost-light">
+        View related projects
+      </a>
+    </div>
+  </PageHero>
+
+  <section class="section section--alt">
+    <div class="reveal section-inner" data-reveal="solutions" data-visible="false">
+      <div class="section-intro">
+        <span class="eyebrow">Solutions delivered</span>
+        <h2>A sample of our work in this sector.</h2>
+      </div>
+      <div class="services-grid services-grid--four stagger">
+        {solutions.map((s) => (
+          <div class="card services-grid__card">
+            <div class="services-grid__card-head">
+              <span class="services-grid__icon">
+                <IconSolution aria-hidden="true" width={26} height={26} fill="currentColor" />
+              </span>
+            </div>
+            <p class="services-grid__card-text">{s}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {media.length > 0 && (
+    <section class="section media-section">
+      <div class="reveal section-inner" data-reveal="media" data-visible="false">
+        <div class="section-intro">
+          <span class="eyebrow">Our Hardware</span>
+          <h2>Hardware you can trust</h2>
+        </div>
+        <MediaGallery items={media} />
+      </div>
+    </section>
+  )}
+
+  {certifications.length > 0 && (
+    <section class:list={['section', 'standards', { 'section--alt': media.length > 0 }]}>
+      <div
+        class="reveal section-inner standards__inner"
+        data-reveal="standards"
+        data-visible="false"
+      >
+        <div>
+          <span class="eyebrow">Built to standard</span>
+          <h2 class="standards__heading">Certifications & standards</h2>
+        </div>
+        <ul class="standards__list stagger">
+          {certifications.map((c) => (
+            <li class="standards__item">
+              <span class="standards__icon">
+                <IconVerified aria-hidden="true" width={22} height={22} fill="currentColor" />
+              </span>
+              <span class="font-mono standards__name">{c}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <slot />
+
+  <CtaBand heading="Have a project in this sector?" body="Reach out to our engineering team." />
+</BaseLayout>

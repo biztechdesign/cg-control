@@ -1,0 +1,28 @@
+{
+  "order": 2,
+  "cardDetail": "Validated automation for device manufacturing.",
+  "title": "Medical Devices | CG Controls",
+  "description": "Validated automation for medical device manufacturers, with system integration, data acquisition and 21 CFR Part 11 compliance.",
+  "eyebrow": "Industries · Medical Devices",
+  "headline": "Medical Devices",
+  "intro": "We deliver validated automation solutions to help medical device manufacturers improve productivity, reduce operating costs and meet compliance objectives — including system integration of production lines and equipment, with data acquisition for continuous improvement of manufacturing processes.",
+  "solutions": [
+    "Autoclave control, Siemens S7-300",
+    "ETO sterilisation with ABB Satt Conn, Siemens S7-300 & 21 CFR Part 11",
+    "Documentation retention/tracking database system",
+    "Plasma etcher SCADA and PLC control, SLC 5/05",
+    "X-ray control and 21 CFR Part 11 compliance using VB.NET",
+    "Laser welder 21 CFR Part 11 compliance using NI LabVIEW",
+    "Barcode verification and 21 CFR Part 11 compliance",
+    "RFID solutions, code and part verification vision systems"
+  ],
+  "certifications": ["GAMP validated", "21 CFR Part 11"],
+  "extraSections": [
+    {
+      "variant": "alt",
+      "eyebrow": "Validation",
+      "heading": "Validation documentation prepared to GAMP standards.",
+      "body": "We have extensive experience in the validation and preparation of validation documentation to GAMP standards for pharmaceutical and medical device companies. We work closely with on-site validation teams to meet regulatory compliance requirements, breaking systems down into separate functional aspects to make validation and operator training as straightforward as possible."
+    }
+  ]
+}

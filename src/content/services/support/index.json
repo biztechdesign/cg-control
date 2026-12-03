@@ -1,0 +1,53 @@
+{
+  "order": 6,
+  "cardIcon": "wrench",
+  "cardDescription": "SLAs that put our automation experience one phone call away, plus hardware and spares.",
+  "isNew": false,
+  "title": "Service, Parts & Spares | CG Controls",
+  "description": "Service Level Agreements putting our automation experience one phone call away, remote and on-site support, and Siemens, Cognex, CCS and Edmund Optics hardware.",
+  "eyebrow": "Services \u00b7 Service, Parts & Spares",
+  "headline": "Service, Parts & Spares",
+  "intro": "Our Service Level Agreement (SLA) puts our extensive automation experience just one phone call away \u2014 remote support using proven secure technologies, or a 24-hour on-site response time. We partner with leading hardware manufacturers including Siemens, Cognex, CCS and Edmund Optics to keep your plant operational with the right, cost-effective hardware.",
+  "features": [
+    {
+      "n": "01",
+      "title": "Hardware & Software Resolution",
+      "detail": "Resolution of process control and automation system hardware and software issues, including SCADA server/client Windows OS support."
+    },
+    {
+      "n": "02",
+      "title": "Networking & Database Support",
+      "detail": "Communications and networking issue resolution, plus database operability, maintenance and upgrade."
+    },
+    {
+      "n": "03",
+      "title": "Backups & Disaster Recovery",
+      "detail": "Configuration of customer system backups for PLC, HMI, SCADA and database systems, including planned disaster recovery procedures."
+    },
+    {
+      "n": "04",
+      "title": "Spares & Components",
+      "detail": "Supply of recommended PLC and automation hardware spares lists, and the components themselves."
+    },
+    {
+      "n": "05",
+      "title": "Remote & On-Site Support",
+      "detail": "Remote support via VPN or high-speed service, or a 24-hour on-site response time \u2014 including support of third-party PLC and SCADA systems."
+    },
+    {
+      "n": "06",
+      "title": "Transparent Billing",
+      "detail": "A breakdown of charges per quarter, with details of the systems and issues supported."
+    }
+  ],
+  "standards": ["Siemens", "Cognex", "CCS", "Edmund Optics"],
+  "media": [
+    {
+      "image": "images/siemens-safety-io-modules-services-support.jpg",
+      "category": "Parts & Spares",
+      "alt": "A Siemens distributed I/O rack on a DIN rail, with standard I/O modules in light blue and two fail-safe I/O modules in yellow",
+      "caption": "Genuine Siemens I/O modules and spares, one of the ranges we stock and supply"
+    }
+  ],
+  "extraSections": []
+}

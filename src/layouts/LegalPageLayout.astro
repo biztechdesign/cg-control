@@ -1,0 +1,97 @@
+---
+// Shared shell for Privacy/Cookies/Accessibility — previously three
+// hand-copied Astro files with identical structure and CSS. Now CMS-editable
+// (src/lib/content-schemas.ts's legalPageSchema, Pages > ... in the admin);
+// each page file just fetches its own entry and passes it through.
+import BaseLayout from './BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import RichText from '../components/RichText.astro';
+import InlineText from '../components/InlineText.astro';
+
+interface Table {
+  headers: string[];
+  rows?: string[][];
+  note?: string;
+}
+
+interface Section {
+  heading: string;
+  body?: string;
+  listItems: string[];
+  table?: Table;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  eyebrow: string;
+  heading: string;
+  lastUpdated?: string;
+  flag?: string;
+  sections: Section[];
+}
+
+const { title, description, eyebrow, heading, lastUpdated, flag, sections } = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+  <PageHero eyebrow={eyebrow} heading={heading} compact>
+    {lastUpdated && <p class="service-hero__meta">{lastUpdated}</p>}
+  </PageHero>
+
+  <section class="section">
+    <div class="section-inner">
+      <div class="prose">
+        {flag && (
+          <p class="prose__notice">
+            <InlineText text={flag} />
+          </p>
+        )}
+
+        {sections.map((section) => (
+          <>
+            <h2>{section.heading}</h2>
+            {section.body && <RichText text={section.body} />}
+            {section.listItems.length > 0 && (
+              <ul>
+                {section.listItems.map((item) => (
+                  <li>
+                    <InlineText text={item} />
+                  </li>
+                ))}
+              </ul>
+            )}
+            {section.table && (
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      {section.table.headers.map((h) => (
+                        <th>{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {section.table.note ? (
+                      <tr>
+                        <td colspan={section.table.headers.length}>{section.table.note}</td>
+                      </tr>
+                    ) : (
+                      section.table.rows?.map((row) => (
+                        <tr>
+                          {row.map((cell) => (
+                            <td>{cell}</td>
+                          ))}
+                        </tr>
+                      ))
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

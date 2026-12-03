@@ -1,0 +1,471 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
+import logo from '../assets/logo.png';
+
+interface NavItem {
+  label: string;
+  href: string;
+  children?: { label: string; href: string }[];
+}
+
+// Nav structure (which items, in what order, the CTA label) is real
+// Keystatic content — the Header singleton, src/content/header.json — see
+// content.config.ts for why a dropdown's children are sourced live from the matching
+// collection rather than re-typed in header.json: renaming or adding a
+// service should never need a second edit here to stay in sync.
+const headerEntry = await getEntry('header', 'header');
+if (!headerEntry) throw new Error('src/content/header.json is missing its "header" entry');
+const header = headerEntry.data;
+
+const collectionChildren: Record<string, () => Promise<NavItem['children']>> = {
+  services: async () =>
+    (await getCollection('services'))
+      .sort((a, b) => a.data.order - b.data.order)
+      .map((s) => ({ label: s.data.navLabel ?? s.data.headline, href: `/services/${s.id}/` })),
+  industries: async () =>
+    (await getCollection('industries'))
+      .sort((a, b) => a.data.order - b.data.order)
+      .map((i) => ({ label: i.data.navLabel ?? i.data.headline, href: `/industries/${i.id}/` })),
+  products: async () =>
+    (await getCollection('products'))
+      .sort((a, b) => a.data.order - b.data.order)
+      .map((p) => ({ label: p.data.navLabel ?? p.data.headline, href: `/products/${p.id}/` })),
+};
+
+const nav: NavItem[] = await Promise.all(
+  header.navItems.map(async (item) => ({
+    label: item.label,
+    href: item.href,
+    children:
+      item.childrenSource === 'none' ? undefined : await collectionChildren[item.childrenSource](),
+  })),
+);
+---
+
+<header data-site-header class="site-header">
+  <div class="site-header__bar">
+    <a href="/" aria-label="CG Controls home" class="site-header__logo">
+      <Picture
+        src={logo}
+        alt="CG Controls — PLC, SCADA & Machine Vision Experts"
+        formats={['avif', 'webp']}
+        fallbackFormat="png"
+        width={252}
+        height={42}
+        densities={[1, 2, 3]}
+        loading="eager"
+        fetchpriority="high"
+      />
+    </a>
+
+    <nav aria-label="Primary" class="site-header__nav">
+      {nav.map((item, i) =>
+        item.children ? (
+          <div class="mega" data-mega>
+            <button
+              type="button"
+              class="nav-link mega__trigger"
+              aria-expanded="false"
+              aria-controls={`mega-panel-${i}`}
+              data-mega-trigger
+            >
+              {item.label}
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path
+                  d="M2.5 4.5L6 8L9.5 4.5"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <div id={`mega-panel-${i}`} class="mega__panel" data-mega-panel hidden>
+              <a href={item.href} class="mega__panel-all">
+                All {item.label}
+              </a>
+              {item.children.map((child) => (
+                <a href={child.href} class="mega__panel-link">
+                  {child.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <a class="nav-link" href={item.href}>
+            {item.label}
+          </a>
+        ),
+      )}
+    </nav>
+
+    <div class="site-header__actions">
+      <a href="/contact/" class="btn btn-primary site-header__cta">
+        {header.ctaLabel}
+      </a>
+      <button
+        type="button"
+        data-nav-toggle
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Open menu"
+        class="nav-toggle"
+      >
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path
+            d="M2 5H18M2 10H18M2 15H18"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-menu" data-mobile-menu aria-label="Mobile" class="site-header__mobile-nav" hidden>
+    {nav.map((item, i) =>
+      item.children ? (
+        <div class="mobile-accordion" data-mega>
+          <button
+            type="button"
+            class="nav-link mobile-accordion__trigger"
+            aria-expanded="false"
+            aria-controls={`mobile-panel-${i}`}
+            data-mega-trigger
+          >
+            {item.label}
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path
+                d="M2.5 4.5L6 8L9.5 4.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <div id={`mobile-panel-${i}`} class="mobile-accordion__panel" data-mega-panel hidden>
+            <a href={item.href} class="mobile-accordion__link mobile-accordion__link--all">
+              All {item.label}
+            </a>
+            {item.children.map((child) => (
+              <a href={child.href} class="mobile-accordion__link">
+                {child.label}
+              </a>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <a class="nav-link" href={item.href} style="padding: 12px 4px;">
+          {item.label}
+        </a>
+      ),
+    )}
+    <a href="/contact/" class="btn btn-primary site-header__mobile-cta">
+      {header.ctaLabel}
+    </a>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid var(--color-line);
+    background: rgb(var(--color-ground-rgb) / 72%);
+    backdrop-filter: blur(6px);
+    transition:
+      background-color var(--duration-control) ease,
+      box-shadow var(--duration-control) ease;
+  }
+
+  .site-header[data-scrolled='true'] {
+    background: rgb(var(--color-ground-rgb) / 96%);
+    backdrop-filter: blur(10px);
+    box-shadow:
+      0 1px 0 rgb(20 24 28 / 8%),
+      0 8px 24px -18px rgb(20 24 28 / 35%);
+  }
+
+  .site-header__bar {
+    max-width: var(--content-max);
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 76px;
+  }
+
+  .site-header__logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+  }
+
+  .site-header__logo img {
+    display: block;
+    height: 42px;
+    width: auto;
+  }
+
+  @media (max-width: 420px) {
+    .site-header__logo img {
+      height: 34px;
+    }
+  }
+
+  /* The brand logo's slate "CG" and tagline are drawn for a light ground,
+     so in dark mode it sits on a light plate rather than being recoloured. */
+  @media (prefers-color-scheme: dark) {
+    .site-header__logo {
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: #f6f4ee;
+    }
+
+    .site-header__logo img {
+      height: 36px;
+    }
+  }
+
+  .site-header__nav {
+    display: none;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .site-header__cta {
+    display: none;
+  }
+
+  .nav-link {
+    padding: 10px 4px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-ink-soft);
+    text-decoration: none;
+  }
+
+  .nav-link:hover {
+    color: var(--color-ink);
+  }
+
+  .mega {
+    position: relative;
+  }
+
+  .mega__trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 10px 12px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .mega__trigger svg {
+    transition: transform var(--duration-control) ease;
+  }
+
+  .mega__trigger[aria-expanded='true'] svg {
+    transform: rotate(180deg);
+  }
+
+  .mega__panel {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    min-width: 260px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+    box-shadow: 0 20px 40px -20px rgb(20 24 28 / 25%);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .mega__panel-link,
+  .mega__panel-all {
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 14.5px;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+
+  .mega__panel-link:hover,
+  .mega__panel-all:hover {
+    background: var(--color-ground-alt);
+  }
+
+  .mega__panel-all {
+    font-weight: 600;
+    color: var(--color-accent-text);
+    border-bottom: 1px solid var(--color-line);
+    border-radius: 0;
+    margin-bottom: 4px;
+    padding-bottom: 12px;
+  }
+
+  .site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+    background: none;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-control);
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--color-ink);
+  }
+
+  /* The header is sticky, so an open menu taller than the screen (several
+     dropdowns expanded) has to scroll inside itself to stay reachable. */
+  .site-header__mobile-nav {
+    border-top: 1px solid var(--color-line);
+    padding: 4px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    background: var(--color-ground);
+    max-height: calc(100dvh - var(--header-height));
+    overflow-y: auto;
+  }
+
+  /* display: flex is what makes justify-content apply; without it the
+     button centred its label while the plain links sat on the left. */
+  .mobile-accordion__trigger {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    justify-content: space-between;
+    text-align: left;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    padding: 12px 4px;
+  }
+
+  .mobile-accordion__trigger[aria-expanded='true'] svg {
+    transform: rotate(180deg);
+  }
+
+  /* Every top-level row in the mobile menu looks the same, whether it is a
+     plain link or a dropdown: same size, same height, a hairline between
+     rows. */
+  .site-header__mobile-nav > .nav-link,
+  .mobile-accordion__trigger {
+    display: flex;
+    align-items: center;
+    min-height: 50px;
+    border-bottom: 1px solid var(--color-line);
+    font-size: 16px;
+    color: var(--color-ink);
+  }
+
+  .mobile-accordion__trigger[aria-expanded='true'] {
+    border-bottom-color: transparent;
+    color: var(--color-accent-text);
+  }
+
+  .mobile-accordion__trigger svg {
+    transition: transform var(--duration-control) ease;
+  }
+
+  /* Sub-links sit under their row, indented behind a guide line. */
+  .mobile-accordion__panel {
+    display: flex;
+    flex-direction: column;
+    margin: 0 0 12px 4px;
+    padding: 2px 0 2px 16px;
+    border-left: 2px solid var(--color-line);
+  }
+
+  .mobile-accordion:has(.mobile-accordion__trigger[aria-expanded='true']) {
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .mobile-accordion__link {
+    padding: 11px 4px;
+    font-size: 15px;
+    color: var(--color-ink-soft);
+    text-decoration: none;
+  }
+
+  .mobile-accordion__link--all {
+    font-weight: 600;
+    color: var(--color-accent-text);
+  }
+
+  .site-header__mobile-cta {
+    margin-top: 20px;
+    justify-content: center;
+  }
+
+  /* The menu button shows a cross while the menu is open. */
+  .nav-toggle {
+    position: relative;
+  }
+
+  .nav-toggle[aria-expanded='true'] svg {
+    opacity: 0;
+  }
+
+  .nav-toggle[aria-expanded='true']::before,
+  .nav-toggle[aria-expanded='true']::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 18px;
+    height: 1.6px;
+    border-radius: 1px;
+    background: currentColor;
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+
+  .nav-toggle[aria-expanded='true']::after {
+    transform: translate(-50%, -50%) rotate(-45deg);
+  }
+
+  /*
+    The nav links + CTA button need more room than the 768px tablet
+    breakpoint gives them — measured: they overflow/wrap at 768-1023px
+    (checked visually, not assumed). 1024px is one of the spec's own
+    reference breakpoints, so this isn't inventing a new one; the header
+    just needs a wider one than most other components on this page.
+  */
+  @media (min-width: 1024px) {
+    .site-header__nav {
+      display: flex;
+    }
+
+    .site-header__cta {
+      display: inline-flex;
+    }
+
+    .nav-toggle {
+      display: none;
+    }
+
+    .site-header__bar {
+      padding: 0 40px;
+    }
+  }
+</style>

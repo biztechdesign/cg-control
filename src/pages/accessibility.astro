@@ -1,0 +1,18 @@
+---
+import { getEntry } from 'astro:content';
+import LegalPageLayout from '../layouts/LegalPageLayout.astro';
+
+const entry = await getEntry('accessibility', 'accessibility');
+if (!entry) throw new Error('src/content/accessibility.json is missing its "accessibility" entry');
+const data = entry.data;
+---
+
+<LegalPageLayout
+  title={data.title}
+  description={data.description}
+  eyebrow={data.eyebrow}
+  heading={data.heading}
+  lastUpdated={data.lastUpdated}
+  flag={data.flag}
+  sections={data.sections}
+/>

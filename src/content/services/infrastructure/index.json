@@ -1,0 +1,52 @@
+{
+  "order": 4,
+  "cardIcon": "stack",
+  "cardDescription": "Resilient, redundant infrastructure and virtualisation for SCADA servers and control-room hardware.",
+  "isNew": true,
+  "title": "Infrastructure & Virtualisation | CG Controls",
+  "description": "Resilient, redundant infrastructure and virtualisation for SCADA servers and control-room hardware.",
+  "eyebrow": "Services · Infrastructure & Virtualisation",
+  "headline": "Infrastructure & Virtualisation",
+  "intro": "A new practice area we're building out: resilient, redundant infrastructure and virtualisation for SCADA servers and control-room hardware, extending the backup and disaster-recovery work already part of our support offering.",
+  "features": [
+    {
+      "n": "01",
+      "title": "Redundant SCADA Servers",
+      "detail": "Resilient server architecture for SCADA and HMI systems, reducing single points of failure on the plant floor."
+    },
+    {
+      "n": "02",
+      "title": "Virtualisation",
+      "detail": "Virtualised control-room hardware where it reduces cost and improves recoverability, without compromising real-time performance."
+    },
+    {
+      "n": "03",
+      "title": "Backup & Disaster Recovery",
+      "detail": "Extends our existing backup/disaster-recovery support for PLC, HMI, SCADA and database systems into formal infrastructure design."
+    },
+    {
+      "n": "04",
+      "title": "High Availability",
+      "detail": "Infrastructure designed so a single hardware failure does not take down production."
+    },
+    {
+      "n": "05",
+      "title": "EU Data Residency",
+      "detail": "Infrastructure choices that keep data within the EU where compliance requires it."
+    },
+    {
+      "n": "06",
+      "title": "Built On Existing Expertise",
+      "detail": "Extends the SCADA server and database support already part of our Service, Parts & Spares work."
+    }
+  ],
+  "standards": [],
+  "extraSections": [
+    {
+      "variant": "alt",
+      "eyebrow": "Draft content — needs CG Controls review",
+      "heading": "This page is new, not a rewrite.",
+      "body": "As with IT/OT & Cybersecurity, there's no live-site content to draw from — this is new positioning per the approved proposal. Grounded in real, adjacent capabilities already on the site (SCADA server backup/disaster-recovery support), but needs CG Controls' sign-off before launch."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "order": 4,
+  "filterSector": "Food, Beverage & Dairy",
+  "listSummary": "A totally-integrated automated process control solution, delivered on time and within budget.",
+  "relatedServiceSlugs": ["scada-hmi", "automation"],
+  "title": "Meat Processing \u2013 Integrated Automation | CG Controls",
+  "description": "A totally-integrated automated process control solution for a new gel bone production plant, delivered on time and within budget.",
+  "projectTitle": "Meat Processing \u2013 Integrated Automation",
+  "sector": "Industrial Manufacturing \u2013 Food Processing",
+  "client": "Confidential client",
+  "location": "Ireland",
+  "contractType": "Automation Project",
+  "summary": "To meet demand, a food processor upgraded its manufacturing facility and extended production capacity with a new, state-of-the-art gel bone production plant.",
+  "requirements": [
+    "Complete process control solution for a new gel bone production plant",
+    "Rapid heating of fat, bone and protein fractions within the production process",
+    "Further separation of bone and protein fractions from fat by automated decanter centrifuging",
+    "A totally-integrated automated solution delivering low cost of ownership",
+    "Technology suppliers with a track record of long-term support"
+  ],
+  "technologies": [
+    "Siemens WinCC SCADA",
+    "ET200SP decentralised I/O",
+    "Simatic HMI local operator control",
+    "Simatic S7-300 PLCs"
+  ],
+  "outcome": "Delivered on time, within budget.",
+  "benefits": [
+    "Lower cost of ownership for opex",
+    "Increased visibility of plant operations",
+    "Energy monitoring, reducing operational costs",
+    "Improved quality and reduced cost of compliance"
+  ],
+  "diagramImage": "images/siemens-simatic-hmi-panels-projects-meat-processing-automation.png",
+  "diagramAlt": "Range of Siemens Simatic HMI touchscreen panels of varying sizes",
+  "diagramCaption": "Representative Simatic HMI hardware, the same range used for local operator control on this line"
+}

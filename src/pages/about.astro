@@ -1,0 +1,163 @@
+---
+import { getEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import RichText from '../components/RichText.astro';
+import IconExpertise from '@material-symbols/svg-400/outlined/workspace_premium.svg';
+import IconCollaborative from '@material-symbols/svg-400/outlined/handshake.svg';
+import IconCustomer from '@material-symbols/svg-400/outlined/groups.svg';
+import IconGlobal from '@material-symbols/svg-400/outlined/public.svg';
+import siemensPartnerBadge from '../assets/partners/siemens-partner-badge.png';
+import cognexPartnerBadge from '../assets/partners/cognex-partner-badge.png';
+
+const entry = await getEntry('about', 'about');
+if (!entry) throw new Error('src/content/about.json is missing its "about" entry');
+const data = entry.data;
+
+// "How we work" card icons, in the order the values are listed in the CMS.
+const valueIcons = [IconExpertise, IconCollaborative, IconCustomer, IconGlobal];
+
+const badges = { siemens: siemensPartnerBadge, cognex: cognexPartnerBadge };
+const badgeAlt = {
+  siemens: 'Siemens Solution Partner Industry Certified badge',
+  cognex: 'Cognex Vision Solution Partners badge',
+};
+---
+
+<BaseLayout title={data.title} description={data.description}>
+  <PageHero
+    eyebrow={data.heroEyebrow}
+    heading={data.heroHeading}
+    intro={data.heroIntro}
+  >
+    <div class="hero__actions">
+      <a href="/contact/" class="btn btn-primary">
+        Talk to an engineer
+      </a>
+      <a href="/projects/" class="btn btn-ghost-light">
+        View our projects
+      </a>
+    </div>
+  </PageHero>
+
+  <section class="section section--alt">
+    <div class="reveal section-inner" data-reveal="values" data-visible="false">
+      <div class="section-intro">
+        <span class="eyebrow">{data.valuesEyebrow}</span>
+        <h2>{data.valuesHeading}</h2>
+      </div>
+      <div class="services-grid services-grid--two stagger">
+        {data.values.map((value, i) => {
+          const Icon = valueIcons[i % valueIcons.length];
+          return (
+            <div class="card services-grid__card">
+              <div class="services-grid__card-head">
+                <span class="services-grid__icon">
+                  <Icon aria-hidden="true" width={26} height={26} fill="currentColor" />
+                </span>
+              </div>
+              <h3>{value.title}</h3>
+              <p>{value.detail}</p>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section id="partners" class="section">
+    <div class="section-inner">
+      <div class="section-intro">
+        <span class="eyebrow">{data.partnersEyebrow}</span>
+        <h2>{data.partnersHeading}</h2>
+        <p>{data.partnersIntro}</p>
+      </div>
+      <div class="info-grid info-grid--3">
+        {data.certifications.map((c) => (
+          <div class="info-card badge-card">
+            <Picture
+              src={badges[c.logo]}
+              alt={badgeAlt[c.logo]}
+              formats={['avif', 'webp']}
+              fallbackFormat="png"
+              width={badges[c.logo].width}
+              height={badges[c.logo].height}
+              densities={[1, 2]}
+              loading="lazy"
+              class="badge-card__logo"
+            />
+            <p>{c.text}</p>
+          </div>
+        ))}
+      </div>
+      {data.partnersNote && <p class="font-mono note">{data.partnersNote}</p>}
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="section-inner">
+      <div class="section-intro">
+        <span class="eyebrow">{data.reasonsEyebrow}</span>
+        <h2>{data.reasonsHeading}</h2>
+      </div>
+      <div class="reasons-grid">
+        {data.reasons.map((reason) => (
+          <div class="reason-tile">
+            <span class="font-mono reason-tile__n">{reason.n}</span>
+            <h3>{reason.title}</h3>
+            <p>{reason.detail}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="offices" class="section">
+    <div class="section-inner">
+      <div class="section-intro">
+        <span class="eyebrow">Offices</span>
+        <h2>Dublin, Cork and Wexford.</h2>
+      </div>
+      <div class="info-grid info-grid--3">
+        {data.offices.map((office) => (
+          <div class="info-card">
+            <h3>{office.heading}</h3>
+            <p>
+              {office.addressLines.map((line, i) => (
+                <>
+                  {i > 0 && <br />}
+                  {line}
+                </>
+              ))}
+            </p>
+            {office.mapQuery && (
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(office.mapQuery)}`}
+                class="text-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View on map ↗
+              </a>
+            )}
+            {office.note && <p class="font-mono note">{office.note}</p>}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="section-inner">
+      <div class="section-intro">
+        <span class="eyebrow">{data.teamEyebrow}</span>
+        <h2>{data.teamHeading}</h2>
+        <RichText text={data.teamBody} />
+      </div>
+    </div>
+  </section>
+
+  <CtaBand heading={data.ctaHeading} body={data.ctaBody} />
+</BaseLayout>

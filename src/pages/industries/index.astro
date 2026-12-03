@@ -1,0 +1,57 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import IconArrow from '@material-symbols/svg-400/outlined/arrow_forward.svg';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { industryIcon } from '../../lib/icons';
+
+const industries = (await getCollection('industries')).sort((a, b) => a.data.order - b.data.order);
+const home = await getEntry('home', 'home');
+if (!home) throw new Error('src/content/home.json is missing its "home" entry');
+---
+
+<BaseLayout
+  title="Industries | CG Controls"
+  description="CG Controls serves Pharma & Life Sciences, Medical Devices, Food, Beverage & Dairy, and Industrial Manufacturing clients across Ireland and Europe."
+>
+  <PageHero
+    eyebrow="Who we work with"
+    heading="Built for regulated manufacturing."
+    intro="Four industries, decades of sector-specific automation experience in each."
+  />
+
+  <section class="section section--deep">
+    <div class="brand-mark brand-mark--industries" aria-hidden="true"></div>
+    <div class="reveal section-inner" data-reveal="industries" data-visible="false">
+      <h2 class="visually-hidden">All industries</h2>
+      <div class="industries-grid stagger">
+        {industries.map((industry) => {
+          const Icon = industryIcon(industry.id);
+          return (
+            <a href={`/industries/${industry.id}/`} class="industry-tile">
+              <span class="industry-tile__top">
+                <span class="industry-tile__icon">
+                  <Icon aria-hidden="true" width={26} height={26} fill="currentColor" />
+                </span>
+                <IconArrow
+                  aria-hidden="true"
+                  class="card-arrow"
+                  width={20}
+                  height={20}
+                  fill="currentColor"
+                />
+              </span>
+              <div>
+                <h3>{industry.data.headline}</h3>
+                <p>{industry.data.cardDetail}</p>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand heading={home.data.ctaHeading} body={home.data.ctaBody} />
+</BaseLayout>

@@ -1,0 +1,33 @@
+---
+// The one closing call to action: brand-blue card with the CG mark.
+// Styles live in styles/theme-blue.css (.cta-band).
+interface Props {
+  heading: string;
+  body?: string;
+  buttonLabel?: string;
+  buttonHref?: string;
+}
+
+const {
+  heading,
+  body,
+  buttonLabel = 'Talk to an engineer',
+  buttonHref = '/contact/',
+} = Astro.props;
+const isExternal = /^https?:\/\//i.test(buttonHref);
+---
+
+<section class="cta-band">
+  <div class="reveal cta-band__inner" data-reveal="cta" data-visible="false">
+    <div class="brand-mark cta-band__mark" aria-hidden="true"></div>
+    <h2>{heading}</h2>
+    {body && <p>{body}</p>}
+    <a
+      href={buttonHref}
+      class="btn btn-primary"
+      rel={isExternal ? 'noopener noreferrer' : undefined}
+    >
+      {buttonLabel}
+    </a>
+  </div>
+</section>

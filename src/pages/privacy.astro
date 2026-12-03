@@ -1,0 +1,18 @@
+---
+import { getEntry } from 'astro:content';
+import LegalPageLayout from '../layouts/LegalPageLayout.astro';
+
+const entry = await getEntry('privacy', 'privacy');
+if (!entry) throw new Error('src/content/privacy.json is missing its "privacy" entry');
+const data = entry.data;
+---
+
+<LegalPageLayout
+  title={data.title}
+  description={data.description}
+  eyebrow={data.eyebrow}
+  heading={data.heading}
+  lastUpdated={data.lastUpdated}
+  flag={data.flag}
+  sections={data.sections}
+/>

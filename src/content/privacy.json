@@ -1,0 +1,59 @@
+{
+  "title": "Privacy Policy | CG Controls",
+  "description": "How CG Controls Ltd. collects, uses and protects personal data, in line with GDPR and the Data Protection Act 2018.",
+  "eyebrow": "Legal",
+  "heading": "Privacy Policy",
+  "lastUpdated": "Last updated: [ DATE \u2014 CG Controls to confirm on publish ]",
+  "sections": [
+    {
+      "heading": "Who we are",
+      "body": "This website, cgcontrols.ie, is operated by **CG Controls Ltd.** (\"CG Controls\", \"we\", \"us\"), the data controller for personal data collected through it.\n\nRegistered business address: [ Unit 10D or 10 \u2014 the live site's Contact page and its own Privacy Policy disagree on this; CG Controls to confirm the correct form ], Nutgrove Office Park, Rathfarnham, Dublin 14, D14 F258, Ireland.\n\nContact for data protection queries: [info@cgcontrols.ie](mailto:info@cgcontrols.ie)"
+    },
+    {
+      "heading": "What we collect and why",
+      "table": {
+        "headers": ["Data", "Purpose", "Lawful basis"],
+        "rows": [
+          [
+            "Name, email, phone, message content (enquiry form)",
+            "Responding to your enquiry",
+            "Legitimate interest in responding to enquiries you initiate"
+          ],
+          [
+            "IP address, browser/OS type, pages visited (technical/analytics data)",
+            "Understanding site usage, fixing problems",
+            "Legitimate interest in operating and improving the site"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "How long we keep it",
+      "body": "Enquiry form submissions: `[ TO CONFIRM ]`. Technical/analytics data: `[ TO CONFIRM ]`."
+    },
+    {
+      "heading": "Sharing",
+      "body": "We do not share, sell or trade your personal data with third parties without your prior permission, except when required by law. We may share non-personal, aggregate statistical data with third parties (for example, hosting or analytics providers who process it on our behalf)."
+    },
+    {
+      "heading": "Cookies",
+      "body": "See our [Cookie Policy](/cookies/) for what this site sets and why."
+    },
+    {
+      "heading": "Your rights",
+      "body": "Under GDPR you have the right to access, correct, delete, or request a copy of your personal data, and to object to or restrict certain processing. To exercise any of these rights, contact us at [info@cgcontrols.ie](mailto:info@cgcontrols.ie).\n\nIf you believe we have not handled your data correctly, you have the right to complain to Ireland's Data Protection Commission: [www.dataprotection.ie](https://www.dataprotection.ie)."
+    },
+    {
+      "heading": "Security",
+      "body": "We take reasonable technical and organisational measures to protect your personal data. No internet transmission is completely secure, so we cannot guarantee the security of information sent to us before it reaches our systems."
+    },
+    {
+      "heading": "Embedded content",
+      "body": "Pages on this site may include embedded content from other websites, which behaves the same as if you had visited that website directly. Those websites may collect data about you and use their own cookies, independent of this site."
+    },
+    {
+      "heading": "Contact",
+      "body": "Questions about this policy or how we handle your data: [info@cgcontrols.ie](mailto:info@cgcontrols.ie)."
+    }
+  ]
+}

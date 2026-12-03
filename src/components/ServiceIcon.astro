@@ -1,0 +1,131 @@
+---
+interface Props {
+  name: 'gear' | 'monitor' | 'shield' | 'stack' | 'eye' | 'wrench' | 'zoom';
+}
+
+const { name } = Astro.props;
+---
+
+{name === 'gear' && (
+  <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+    <circle cx="13" cy="13" r="4.5" stroke="var(--color-accent)" stroke-width="1.6" />
+    <path
+      d="M13 2V6M13 20V24M2 13H6M20 13H24M5 5L7.8 7.8M18.2 18.2L21 21M21 5L18.2 7.8M7.8 18.2L5 21"
+      stroke="var(--color-accent)"
+      stroke-width="1.6"
+      stroke-linecap="round"
+    />
+  </svg>
+)}
+{name === 'monitor' && (
+  <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+    <rect
+      x="2"
+      y="4"
+      width="22"
+      height="14"
+      rx="2"
+      stroke="var(--color-accent)"
+      stroke-width="1.6"
+    />
+    <path
+      d="M9 22H17M13 18V22"
+      stroke="var(--color-accent)"
+      stroke-width="1.6"
+      stroke-linecap="round"
+    />
+    <path
+      d="M6 14L10 9L14 12L20 7"
+      stroke="var(--color-accent)"
+      stroke-width="1.6"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </svg>
+)}
+{name === 'shield' && (
+  <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+    <path
+      d="M13 2L23 6V12C23 18 19 22.5 13 24C7 22.5 3 18 3 12V6L13 2Z"
+      stroke="var(--color-accent)"
+      stroke-width="1.6"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M9 13L12 16L18 9"
+      stroke="var(--color-accent)"
+      stroke-width="1.6"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </svg>
+)}
+{name === 'stack' && (
+  <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+    <rect
+      x="3"
+      y="3"
+      width="20"
+      height="6"
+      rx="1.5"
+      stroke="var(--color-accent)"
+      stroke-width="1.6"
+    />
+    <rect
+      x="3"
+      y="10.5"
+      width="20"
+      height="6"
+      rx="1.5"
+      stroke="var(--color-accent)"
+      stroke-width="1.6"
+    />
+    <rect
+      x="3"
+      y="18"
+      width="20"
+      height="6"
+      rx="1.5"
+      stroke="var(--color-accent)"
+      stroke-width="1.6"
+    />
+    <circle cx="7" cy="6" r="0.9" fill="var(--color-accent)" />
+    <circle cx="7" cy="13.5" r="0.9" fill="var(--color-accent)" />
+    <circle cx="7" cy="21" r="0.9" fill="var(--color-accent)" />
+  </svg>
+)}
+{name === 'eye' && (
+  <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+    <path
+      d="M2 13C5 6 10 3 13 3C16 3 21 6 24 13C21 20 16 23 13 23C10 23 5 20 2 13Z"
+      stroke="var(--color-accent)"
+      stroke-width="1.6"
+      stroke-linejoin="round"
+    />
+    <circle cx="13" cy="13" r="4" stroke="var(--color-accent)" stroke-width="1.6" />
+  </svg>
+)}
+{name === 'zoom' && (
+  <svg width="20" height="20" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+    <circle cx="11.5" cy="11.5" r="7.5" stroke="currentColor" stroke-width="1.8" />
+    <path d="M17 17L23 23" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+    <path
+      d="M11.5 8.5V14.5M8.5 11.5H14.5"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+    />
+  </svg>
+)}
+{name === 'wrench' && (
+  <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+    <path
+      d="M18 3.5C20 3.5 22 5.5 22 7.5C22 8.8 21.5 9.9 20.7 10.7L11.4 20C10.9 20.5 10 20.9 9.3 20.9C8 20.9 7 19.9 7 18.6C7 17.9 7.3 17.1 7.9 16.5L17.1 7.2C17.9 6.5 18 5.3 17.1 4.4"
+      stroke="var(--color-accent)"
+      stroke-width="1.6"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <circle cx="6" cy="20" r="2.4" stroke="var(--color-accent)" stroke-width="1.6" />
+  </svg>
+)}

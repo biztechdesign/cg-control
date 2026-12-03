@@ -1,0 +1,29 @@
+{
+  "order": 4,
+  "cardDetail": "Legacy upgrades and full-line automation.",
+  "title": "Industrial Manufacturing | CG Controls",
+  "description": "Legacy platform upgrades and full-line automation for general manufacturing, moving clients toward Industry 4.0.",
+  "eyebrow": "Industries \u00b7 Industrial Manufacturing",
+  "headline": "Industrial Manufacturing",
+  "intro": "Manufacturing clients benefit from higher throughput, increased productivity, more efficient use of materials, better product quality, improved safety and reduced factory lead times. We help customers move towards Industry 4.0 \u2014 bringing information technology and manufacturing processes together \u2014 while also delivering benefits from their existing equipment.",
+  "solutions": [
+    "Migration of ControlLogix to Simatic S7-1500",
+    "Migration of Simatic TI/S5 to S7-1500",
+    "Moulding machine retrofit and control system upgrade",
+    "Automation of biomass energy recovery and woodchip boiler plants",
+    "Prefabricated building production \u2014 CAD to PLC for automatic manufacturing",
+    "Automation of water treatment plants",
+    "Automation of plant utilities",
+    "Test rig automation with MES interface"
+  ],
+  "certifications": ["Industry 4.0 upgrades"],
+  "media": [
+    {
+      "image": "images/siemens-s7-300-plc-range-industries-industrial-manufacturing.jpg",
+      "category": "PLC Controllers",
+      "alt": "Siemens Simatic S7-300 PLC range: rack-mounted CPU, I/O and interface modules",
+      "caption": "Siemens Simatic PLC hardware, typical of the legacy platforms we migrate and upgrade"
+    }
+  ],
+  "extraSections": []
+}

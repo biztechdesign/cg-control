@@ -1,0 +1,58 @@
+{
+  "wordmark": "CG CONTROLS",
+  "blurb": "Industrial automation, SCADA and IT/OT security for regulated manufacturers.",
+  "blurbHighlight": "Proudly 100% Irish owned.",
+  "offices": [
+    {
+      "heading": "Dublin",
+      "tag": "Head office",
+      "addressLines": ["Unit 10D Nutgrove Office Park", "Rathfarnham, Dublin 14, D14 F258"],
+      "phones": ["+353 1 296 5075", "+353 87 978 9892"],
+      "email": "info@cgcontrols.ie"
+    },
+    {
+      "heading": "Cork",
+      "tag": "Regional",
+      "addressLines": ["Unit 11, Ballyrasna Business Park", "Little Island, Cork, T45 AY18"],
+      "phones": []
+    },
+    {
+      "heading": "Wexford",
+      "tag": "Regional",
+      "addressLines": ["Unit 9D Ardcavan Business Park", "Ardcavan, Wexford, Y35 A8DH"],
+      "phones": []
+    }
+  ],
+  "companyLinks": [
+    {
+      "label": "About",
+      "href": "/about/"
+    },
+    {
+      "label": "Partners & certifications",
+      "href": "/about/#partners"
+    },
+    {
+      "label": "Privacy",
+      "href": "/privacy/"
+    },
+    {
+      "label": "Cookies",
+      "href": "/cookies/"
+    },
+    {
+      "label": "Accessibility statement",
+      "href": "/accessibility/"
+    },
+    {
+      "label": "Sitemap",
+      "href": "/sitemap/"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/company/cg-controls-ltd-/"
+    }
+  ],
+  "copyrightSuffix": "CG Controls Ltd.",
+  "bottomTagline": ""
+}

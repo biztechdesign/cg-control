@@ -1,0 +1,39 @@
+{
+  "order": 3,
+  "filterSector": "Medical Devices",
+  "listSummary": "Fully automated vision inspection of needle guard assembly on syringes in trays.",
+  "relatedServiceSlugs": ["machine-vision"],
+  "title": "Machine Vision Integration | CG Controls Projects",
+  "description": "Fully automated vision inspection of needle guard assembly on syringes in trays, to 21 CFR Part 11 compliance.",
+  "projectTitle": "Machine Vision Integration",
+  "sector": "Life Sciences \u2013 Medical Devices",
+  "client": "Confidential client",
+  "location": "USA",
+  "contractType": "Machine Vision Inspection",
+  "summary": "Automated vision inspection of needle guard assembly of syringes in trays \u2014 verifying correct seating, deployment state, finger flange engagement, plunger rod presence and colour, with an accurate count of correctly assembled devices and a batch report, to complete 21 CFR Part 11 compliance.",
+  "requirements": [
+    "Fully automated inspection of trays of syringes with a Cartesian robot",
+    "Highly compact equipment footprint, manufactured to cleanroom standards",
+    "Manual loading of trays through a light-curtain-protected opening for ergonomic operation",
+    "Integration of camera and dual LED lighting onto the robot head",
+    "Laser pointer on the robot head to guide manual reject removal",
+    "Verification of accurate manual reject removal by two methods",
+    "Bin sensor to detect placement of removed rejects",
+    "Empty tray location verification by inspection camera"
+  ],
+  "technologies": [
+    "Cartesian robot",
+    "Dual LED lighting",
+    "Cleanroom-standard equipment",
+    "21 CFR Part 11"
+  ],
+  "outcome": "Fully automated inspection with a batch report on completion.",
+  "benefits": [
+    "Fully automated the inspection process, producing a batch report including counts of good and rejected components",
+    "Greater consistency and robustness than error-prone manual inspection",
+    "Eliminated human error in inspection and counting"
+  ],
+  "diagramImage": "images/smartvis-cognex-cameras-projects-machine-vision-integration.png",
+  "diagramAlt": "Six Cognex smart cameras arranged around the Cognex logo, marked 'Vision Solution Partners'",
+  "diagramCaption": "Representative Cognex smart-camera hardware, the same camera range used on this project's inspection rig"
+}

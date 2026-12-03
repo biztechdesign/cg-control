@@ -1,0 +1,49 @@
+{
+  "draft": true,
+  "title": "[ TODO: page title, 60 characters max ] | CG Controls",
+  "description": "[ TODO: meta description, 50-160 characters ]",
+  "eyebrow": "[ TODO: small label above the headline ]",
+  "headline": "[ TODO: page headline ]",
+  "intro": "[ TODO: one or two sentences introducing the page ]",
+  "blocks": [
+    {
+      "type": "richText",
+      "variant": "default",
+      "eyebrow": "[ TODO ]",
+      "heading": "[ TODO: section heading ]",
+      "body": "[ TODO: first paragraph ]\n\n[ TODO: second paragraph — a blank line starts a new paragraph. Plain text only. ]"
+    },
+    {
+      "type": "featureGrid",
+      "variant": "alt",
+      "eyebrow": "[ TODO ]",
+      "heading": "[ TODO: grid heading ]",
+      "intro": "[ TODO: optional intro ]",
+      "items": [
+        { "n": "01", "title": "[ TODO ]", "detail": "[ TODO ]" },
+        { "n": "02", "title": "[ TODO ]", "detail": "[ TODO ]" },
+        { "n": "03", "title": "[ TODO ]", "detail": "[ TODO ]" }
+      ]
+    },
+    {
+      "type": "gallery",
+      "variant": "default",
+      "eyebrow": "[ TODO ]",
+      "heading": "[ TODO: gallery heading ]",
+      "items": [
+        {
+          "image": "images/[ TODO: file name of a photo in src/content/landing/<slug>/images/ ]",
+          "alt": "[ TODO: describe what the photo actually shows ]",
+          "caption": "[ TODO: optional caption ]"
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "heading": "[ TODO: call-to-action heading ]",
+      "body": "[ TODO: optional supporting line ]",
+      "buttonLabel": "[ TODO: button label ]",
+      "buttonHref": "/contact/"
+    }
+  ]
+}

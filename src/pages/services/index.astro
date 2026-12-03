@@ -1,0 +1,51 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import IconArrow from '@material-symbols/svg-400/outlined/arrow_forward.svg';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { serviceIcons } from '../../lib/icons';
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const home = await getEntry('home', 'home');
+if (!home) throw new Error('src/content/home.json is missing its "home" entry');
+---
+
+<BaseLayout
+  title="Services | CG Controls"
+  description="Automation, SCADA, machine vision, IT/OT security and infrastructure services for regulated manufacturers in Ireland and Europe."
+>
+  <PageHero eyebrow="Services" heading="What we do" intro={home.data.servicesIntro} />
+
+  <section class="section section--alt">
+    <div class="reveal section-inner" data-reveal="services" data-visible="false">
+      <h2 class="visually-hidden">All services</h2>
+      <div class="services-grid stagger">
+        {services.map((service) => {
+          const Icon = serviceIcons[service.data.cardIcon];
+          return (
+            <a href={`/services/${service.id}/`} class="card services-grid__card">
+              <div class="services-grid__card-head">
+                <span class="services-grid__icon">
+                  <Icon aria-hidden="true" width={26} height={26} fill="currentColor" />
+                </span>
+                {service.data.isNew && <span class="chip services-grid__badge">New</span>}
+              </div>
+              <h3>{service.data.headline}</h3>
+              <p>{service.data.cardDescription}</p>
+              <IconArrow
+                aria-hidden="true"
+                class="card-arrow"
+                width={20}
+                height={20}
+                fill="currentColor"
+              />
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand heading={home.data.ctaHeading} body={home.data.ctaBody} />
+</BaseLayout>

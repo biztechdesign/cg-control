@@ -1,0 +1,18 @@
+---
+import { getEntry } from 'astro:content';
+import LegalPageLayout from '../layouts/LegalPageLayout.astro';
+
+const entry = await getEntry('cookies', 'cookies');
+if (!entry) throw new Error('src/content/cookies.json is missing its "cookies" entry');
+const data = entry.data;
+---
+
+<LegalPageLayout
+  title={data.title}
+  description={data.description}
+  eyebrow={data.eyebrow}
+  heading={data.heading}
+  lastUpdated={data.lastUpdated}
+  flag={data.flag}
+  sections={data.sections}
+/>

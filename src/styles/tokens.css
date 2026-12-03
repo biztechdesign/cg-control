@@ -1,0 +1,93 @@
+/*
+  Design tokens ported from the approved homepage mockup.
+  Change a value here to retheme the whole site — never hardcode
+  these colors/fonts directly in a component.
+*/
+:root {
+  /* color */
+  --color-ground: #f6f4ee;
+  --color-ground-alt: #efebe0;
+  /* Same value as --color-ground, as space-separated RGB components, for the
+     one spot (SiteHeader's translucent sticky backdrop) that needs rgb()'s
+     alpha syntax rather than a flat color — see SiteHeader.astro. */
+  --color-ground-rgb: 246 244 238;
+  --color-ink: #14181c;
+  --color-ink-soft: #4b5259;
+  /* The dark-panel sections (hero, CTA bands, footer) are a deliberate
+     design accent, not "the light theme's surface" — they stay dark in
+     both color schemes, so they're never redefined below. */
+  --color-panel: #101620;
+  --color-panel-2: #171f2b;
+  --color-panel-line: rgb(246 244 238 / 12%);
+  --color-line: #dedacd;
+  /* Raised surfaces (cards, tiles, the mega-menu panel, form fields) on top
+     of --color-ground/--color-ground-alt — previously hardcoded `#fff` in
+     every component that needed one, which is exactly what stopped dark
+     mode from being possible without touching every file twice. */
+  --color-surface: #fff;
+  --color-accent: #e8871e;
+  --color-accent-hover: #d97a16;
+  --color-accent-ink: #14181c;
+  /* Same hue as --color-accent, darkened to clear WCAG 2.2 AA 4.5:1 text
+     contrast when used as small text (eyebrows, mono labels, links) on
+     light backgrounds. --color-accent itself only passes contrast against
+     dark panel backgrounds or as a fill behind light/dark ink. */
+  --color-accent-text: #9c4d0f;
+  --color-ok: #3fb68e;
+  --color-footer: #0d1219;
+
+  /* type */
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* layout */
+  --content-max: 1320px;
+  --radius-card: 14px;
+  --radius-control: 8px;
+  /* Matches .site-header__bar's height (SiteHeader.astro) at every
+     breakpoint — the single source of truth for how much space the
+     sticky header needs reserved above any scrolled-to or focused
+     element (see global.css's scroll-padding-top, WCAG 2.4.11). */
+  --header-height: 76px;
+
+  /* motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-reveal: 0.7s;
+  --duration-control: 0.25s;
+}
+
+/*
+  Dark mode (spec: SHOULD, not MUST) — automatic, following the OS/browser
+  preference, the same way prefers-reduced-motion already works sitewide;
+  there's no manual toggle control, so there's nothing to build or wire up
+  beyond these token values. Only the "light theme" tokens are redefined —
+  --color-panel/-2/--color-footer/--color-accent* stay the same because
+  those surfaces and that hue are already dark-safe by design (see the
+  comments above).
+
+  Every value below was chosen and verified against WCAG 2.2 AA with the
+  actual contrast formula, not eyeballed:
+    --color-ink      on --color-ground / --color-ground-alt / --color-surface: 14.2–15.8:1
+    --color-ink-soft on --color-ground / --color-ground-alt / --color-surface:  8.4–9.3:1
+    --color-line (non-text, borders/focus) vs --color-ground / --color-surface: 3.7 / 3.3:1
+    --color-accent-text (now == --color-accent) vs --color-ground:              6.7:1
+  --color-accent-text keeps its own custom property (rather than every
+  component switching to --color-accent directly) because the original,
+  darker light-mode value (#9c4d0f) drops to ~3:1 against a dark background
+  — below the 4.5:1 text minimum it's used for (eyebrows, mono labels,
+  links) — so it needs its own dark-mode value, not just inheriting
+  --color-accent's unchanged definition.
+*/
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-ground: #14181c;
+    --color-ground-alt: #1c2227;
+    --color-ground-rgb: 20 24 28;
+    --color-ink: #f3f1ea;
+    --color-ink-soft: #b7bcc2;
+    --color-line: #727a85;
+    --color-surface: #1b2128;
+    --color-accent-text: #e8871e;
+  }
+}

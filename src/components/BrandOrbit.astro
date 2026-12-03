@@ -1,0 +1,160 @@
+---
+// Decorative graphic that balances a text-only section: the CG Controls
+// mark at the centre of a dashed ring, with four engineering icons that
+// travel slowly round it (staying upright). Purely visual (aria-hidden), built from
+// the real logo file and Google Material Symbols, so it needs no artwork.
+import IconEngineering from '@material-symbols/svg-400/outlined/engineering.svg';
+import IconDesign from '@material-symbols/svg-400/outlined/photo_camera.svg';
+import IconInsight from '@material-symbols/svg-400/outlined/query_stats.svg';
+import IconSupport from '@material-symbols/svg-400/outlined/support_agent.svg';
+
+const nodes = [
+  { Icon: IconEngineering, at: 'top' },
+  { Icon: IconDesign, at: 'right' },
+  { Icon: IconInsight, at: 'bottom' },
+  { Icon: IconSupport, at: 'left' },
+];
+---
+
+<div class="orbit" aria-hidden="true">
+  <span class="orbit__ring orbit__ring--outer"></span>
+  <span class="orbit__ring orbit__ring--inner"></span>
+  <span class="orbit__core">
+    <span class="orbit__mark"></span>
+  </span>
+  <span class="orbit__track">
+    {nodes.map(({ Icon, at }) => (
+      <span class:list={['orbit__node', `orbit__node--${at}`]}>
+        <Icon width={31} height={31} fill="currentColor" />
+      </span>
+    ))}
+  </span>
+</div>
+
+<style>
+  .orbit {
+    position: relative;
+    width: min(330px, 100%);
+    aspect-ratio: 1;
+    margin: 0 auto;
+    background: radial-gradient(closest-side, rgb(10 111 166 / 10%), transparent 78%);
+  }
+
+  .orbit__ring {
+    position: absolute;
+    border-radius: 50%;
+  }
+
+  /* The dashed ring and the four icons travel round the mark together,
+     slowly (one lap a minute), like the large CG mark elsewhere. */
+  .orbit__ring--outer {
+    inset: 8%;
+    border: 1.5px dashed rgb(10 111 166 / 40%);
+    animation: orbit-turn 60s linear infinite;
+  }
+
+  .orbit__track {
+    position: absolute;
+    inset: 0;
+    animation: orbit-turn 60s linear infinite;
+  }
+
+  .orbit__ring--inner {
+    inset: 27%;
+    border: 1px solid rgb(10 111 166 / 16%);
+    background: rgb(10 111 166 / 4%);
+  }
+
+  @keyframes orbit-turn {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .orbit__core {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 104px;
+    height: 104px;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: var(--color-surface);
+    box-shadow:
+      0 0 0 1px var(--color-line),
+      0 20px 36px -18px rgb(10 79 119 / 55%);
+  }
+
+  .orbit__mark {
+    width: 58px;
+    height: 58px;
+    background: linear-gradient(160deg, #3bb0ea, #0a6fa6);
+    -webkit-mask: url('../assets/home/cg-mark-mask.png') center / contain no-repeat;
+    mask: url('../assets/home/cg-mark-mask.png') center / contain no-repeat;
+  }
+
+  /* Each icon tile is centred on the outer ring (8% in from the edge). It
+     turns the opposite way to the track at the same speed, so the icons
+     stay upright while they travel round the ring. */
+  .orbit__node {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    translate: -50% -50%;
+    border-radius: 19px;
+    background: var(--color-surface);
+    color: var(--color-accent);
+    box-shadow:
+      0 0 0 1px var(--color-line),
+      0 14px 26px -16px rgb(10 79 119 / 55%);
+    animation: orbit-turn 60s linear infinite reverse;
+  }
+
+  .orbit__node--top {
+    left: 50%;
+    top: 8%;
+  }
+
+  .orbit__node--right {
+    left: 92%;
+    top: 50%;
+  }
+
+  .orbit__node--bottom {
+    left: 50%;
+    top: 92%;
+  }
+
+  .orbit__node--left {
+    left: 8%;
+    top: 50%;
+  }
+
+  /* Phones and small tablets: a smaller graphic with smaller tiles, so the
+     travelling icons stay clear of the screen edges. */
+  @media (max-width: 899px) {
+    .orbit {
+      width: min(280px, 100%);
+    }
+
+    .orbit__core {
+      width: 88px;
+      height: 88px;
+    }
+
+    .orbit__mark {
+      width: 48px;
+      height: 48px;
+    }
+
+    .orbit__node {
+      width: 56px;
+      height: 56px;
+      border-radius: 15px;
+    }
+  }
+</style>

@@ -1,0 +1,78 @@
+{
+  "order": 1,
+  "cardIcon": "gear",
+  "cardDescription": "PLC programming and fail-safe automation systems built on Siemens Simatic S7, including Safety Systems to SIL 3 / IEC 61508.",
+  "isNew": false,
+  "title": "Automation & PLC | CG Controls",
+  "description": "PLC programming and fail-safe automation systems built on Siemens Simatic S7, from small stand-alone applications to factory-wide integration.",
+  "eyebrow": "Services \u00b7 Automation & PLC",
+  "headline": "Automation & PLC",
+  "intro": "CG Controls provides reliable, cost-effective solutions built on the latest Siemens technology, but also work with other automation platforms like Rockwell and Schneider, to name a few. We offer everything from small to large scale, factory-wide integration projects on Siemens Simatic S7 Programmable Controllers (PLCs), and fail-safe Safety Systems using the Simatic F-CPU range, providing compliance up to SIL 3 to IEC 61508, and PL e / Cat. 4 to EN ISO 13849-1.",
+  "featuresHeading": "What we provide",
+  "features": [
+    {
+      "n": "01",
+      "title": "Higher Productivity",
+      "detail": "Streamlining processes, increasing efficiency & real time control."
+    },
+    {
+      "n": "02",
+      "title": "Reliable Performance",
+      "detail": "Maximum reliability of your control system through knowledge of component lifecycle and performance."
+    },
+    {
+      "n": "03",
+      "title": "Lower Costs",
+      "detail": "Overall cost reduction through extended use of parts."
+    },
+    {
+      "n": "04",
+      "title": "Equipment Availability",
+      "detail": "Access to a large stock of new and spare parts."
+    },
+    {
+      "n": "05",
+      "title": "Minimal Downtime",
+      "detail": "Precise planning, testing & execution."
+    },
+    {
+      "n": "06",
+      "title": "Compatibility of Components",
+      "detail": "Our knowledge is unmatched."
+    },
+    {
+      "n": "07",
+      "title": "Track and Trace",
+      "detail": "Real-time, reliable track and trace options."
+    }
+  ],
+  "standards": ["Siemens Simatic S7", "SIL 3 / IEC 61508", "PL e / Cat. 4 to EN ISO 13849-1"],
+  "media": [
+    {
+      "image": "images/siemens-s7-300-plc-range-services-automation.jpg",
+      "category": "PLC Controllers",
+      "alt": "Siemens Simatic S7-300 PLC range: rack-mounted CPU, I/O and interface modules",
+      "caption": "Siemens Simatic S7-300 hardware"
+    },
+    {
+      "image": "images/siemens-safety-io-modules-services-automation.jpg",
+      "category": "Safety Systems",
+      "alt": "A Siemens distributed I/O rack on a DIN rail, with standard I/O modules in light blue and two fail-safe I/O modules in yellow",
+      "caption": "Fail-safe I/O for Simatic F-CPU safety systems"
+    }
+  ],
+  "extraSections": [
+    {
+      "variant": "alt",
+      "eyebrow": "Safety systems",
+      "heading": "Safety integrated within the automation system.",
+      "body": "Production lines that require increased safety of people and the environment run on our fail-safe Simatic F-CPU systems: consistent integration of safety functions across every SIMATIC device, fast fault diagnosis, compact cabinet design, and faster commissioning through simpler system design. Fail-safe I/O can be centrally or distributed connected."
+    },
+    {
+      "variant": "default",
+      "eyebrow": "Automation consultancy",
+      "heading": "Trusted advice.",
+      "body": "Our automation team stay up to date with current practices & future trends \u2013 matching solutions to budgets and goals. We offer diagnosis, review of existing systems, application design, upgrade and expansion engineering projects."
+    }
+  ]
+}

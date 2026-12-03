@@ -1,0 +1,53 @@
+{
+  "order": 5,
+  "cardIcon": "eye",
+  "cardDescription": "Cognex Certified System Integrator \u2014 device management software, cameras and optics.",
+  "isNew": false,
+  "title": "Machine Vision | CG Controls",
+  "description": "Machine vision solutions for regulated industries: device management software, cameras and optics, and Cognex-certified vision integration.",
+  "eyebrow": "Services \u00b7 Machine Vision",
+  "headline": "Machine Vision",
+  "intro": "CG Controls is an industry leader in machine vision solutions for regulated industries \u2014 production line device management software, cameras and optics, and cost-effective, reliable, accurate vial counting solutions.",
+  "features": [
+    {
+      "n": "01",
+      "title": "Advanced Quality Control",
+      "detail": "See, detect and analyse production line images automatically \u2014 automated product quality inspection and verification from the manufacturing floor through warehouse fulfilment and distribution."
+    },
+    {
+      "n": "02",
+      "title": "Cost-Effective Solutions",
+      "detail": "Our SmartVIS vision application framework eliminates production quality issues from unreliable manual inspection, with recipe management, user authentication, secure file storage and audit trail capture."
+    },
+    {
+      "n": "03",
+      "title": "Cognex Certified System Integrator",
+      "detail": "CG Controls is a Cognex Certified System Integrator (CSI) \u2014 recognised for specialised expertise in advanced and complex automated vision applications."
+    },
+    {
+      "n": "04",
+      "title": "In-Depth Technical Knowledge",
+      "detail": "Over 20 years designing, integrating and supporting machine vision applications: smart cameras, ID readers, vision sensors, vision systems and 3D cameras."
+    },
+    {
+      "n": "05",
+      "title": "Cameras, Lighting & Lenses",
+      "detail": "Cognex In-Sight, VisionPro and Checker systems; CCS illuminators (since 1992); lenses from Edmund Optics, Tamron, Pentax and Sill Optics; DataMan ID readers."
+    },
+    {
+      "n": "06",
+      "title": "SmartVIS & Vial Counting",
+      "detail": "Our two vision products \u2014 device management software and a dedicated vial-counting platform \u2014 have their own product pages with full detail."
+    }
+  ],
+  "standards": ["Cognex", "CCS", "Edmund Optics", "Tamron", "Pentax", "Sill Optics", "DataMan"],
+  "media": [
+    {
+      "image": "images/smartvis-cognex-cameras-services-machine-vision.png",
+      "category": "Machine Vision",
+      "alt": "Six Cognex smart cameras arranged around the Cognex logo, marked 'Vision Solution Partners'",
+      "caption": "CG Controls is a Cognex Vision Solution Partner"
+    }
+  ],
+  "extraSections": []
+}

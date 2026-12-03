@@ -1,0 +1,35 @@
+{
+  "order": 2,
+  "filterSector": "Food, Beverage & Dairy",
+  "listSummary": "A Siemens WinCC downtime-monitoring solution giving group-wide visibility into production downtime.",
+  "relatedServiceSlugs": ["scada-hmi", "automation"],
+  "title": "Dairy Production \u2013 Downtime Monitoring | CG Controls",
+  "description": "A Siemens WinCC downtime-monitoring solution giving group-wide visibility into production downtime across manufacturing plants.",
+  "projectTitle": "Dairy Production \u2013 Downtime Monitoring",
+  "sector": "Food & Beverage",
+  "client": "Confidential client",
+  "location": "Manufacturing sites within Ireland",
+  "contractType": "Automation Project",
+  "summary": "A food and nutrition group needed the ability to record downtime in machine- and line-oriented production facilities, analysed centrally across the group.",
+  "requirements": [
+    "Record downtime in machine-oriented or line-oriented production facilities",
+    "Centralised analysis across manufacturing sites within the group",
+    "Tailored Siemens WinCC downtime-monitoring solution"
+  ],
+  "technologies": [
+    "Siemens WinCC SCADA",
+    "Web Navigator Clients",
+    "WinCC Thin Client (TIA Portal)",
+    "Simatic ET200S decentralised I/O",
+    "Simatic S7-300 PLCs"
+  ],
+  "outcome": "Group-wide visibility into production downtime.",
+  "benefits": [
+    "Improved capacity of production output",
+    "Ability to identify and quantify underlying issues within the manufacturing process",
+    "Increased yield and profitability"
+  ],
+  "diagramImage": "images/wincc-scada-screen-projects-dairy-downtime-monitoring.png",
+  "diagramAlt": "A real Siemens WinCC SCADA screen built by CG Controls, showing a process vessel diagram with live values and an alarm log",
+  "diagramCaption": "A representative WinCC SCADA screen built by CG Controls, on the same platform used for this downtime-monitoring solution"
+}

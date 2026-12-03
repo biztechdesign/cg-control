@@ -1,0 +1,93 @@
+{
+  "heroEyebrow": "Automation · SCADA · IT/OT Security · Machine Vision",
+  "heroHeadline": "Trusted provider of automation solutions.",
+  "heroLede": "Proud to be 100% Irish owned, working within Ireland and around the world to deliver excellence in various manufacturing industries including Pharma, Medical Devices, and Food & Beverage. Our expertise has helped to improve productivity, quality, and compliance for all of our clients.",
+  "heroNote": "Serving Pharma, Life Sciences, Medical devices, Food, Beverage, Dairy & other Industrial Manufacturing clients since 2002.",
+  "stats": [
+    {
+      "value": 30,
+      "suffix": "+",
+      "label": "Years of experience"
+    },
+    {
+      "value": 200,
+      "suffix": "+",
+      "label": "Installations completed"
+    },
+    {
+      "value": 38,
+      "label": "Control systems specialists"
+    },
+    {
+      "value": 100,
+      "suffix": "+",
+      "label": "Clients"
+    }
+  ],
+  "statsFootnote": "",
+  "servicesEyebrow": "Services",
+  "servicesHeading": "What we do",
+  "servicesIntro": "Design, hardware, software & support, plus IT/OT security and infrastructure. We stay up to date with all the latest technologies while supporting/migrating obsolete control system packages to modern and compliant systems.",
+  "featuredServiceSlugs": [
+    "automation",
+    "scada-hmi",
+    "it-ot-cybersecurity",
+    "infrastructure",
+    "machine-vision",
+    "support",
+    "service-level-agreement",
+    "training",
+    "resources"
+  ],
+  "reasonsEyebrow": "Why CG Controls",
+  "reasonsHeading": "Automation you can trust",
+  "reasons": [
+    {
+      "n": "01",
+      "title": "Customer-centric Approach",
+      "detail": "In-depth knowledge of industry operations, procedures and challenges allow us to provide more efficient & effective solutions."
+    },
+    {
+      "n": "02",
+      "title": "Recognised Technology Partners",
+      "detail": "We're partnered with Siemens and Cognex, bringing you the latest technology in automation and machine vision systems."
+    },
+    {
+      "n": "03",
+      "title": "Extensive Industry Experience",
+      "detail": "With over 30 years experience in industrial automation, CG Controls has successfully commissioned automation solutions across many of the leading industrial companies in Ireland and across the world."
+    },
+    {
+      "n": "04",
+      "title": "Technical Expertise",
+      "detail": "With an expanding team of experienced engineering specialists, CG Controls has a broad range of expertise in industrial automation, machine vision, validation, and security services."
+    },
+    {
+      "n": "05",
+      "title": "Customised Support",
+      "detail": "We are committed to understanding and supporting our clients' needs by providing tailored services to fit individual needs."
+    },
+    {
+      "n": "06",
+      "title": "Flexible and Responsive",
+      "detail": "With multiple offices around Ireland, and an expanding team, we pride ourselves on a fast, reliable service that is flexible to our clients' needs."
+    }
+  ],
+  "industriesEyebrow": "Who we work with",
+  "industriesHeading": "Built for regulated manufacturing.",
+  "projectsEyebrow": "Recent work",
+  "projectsHeading": "Featured projects.",
+  "featuredProjectSlugs": [
+    "secondary-pharma-control-system",
+    "dairy-downtime-monitoring",
+    "machine-vision-integration"
+  ],
+  "partnersLabel": "Partners & standards",
+  "partnerCertChips": [
+    "GAMP 5",
+    "21 CFR Part 11",
+    "IEC 62443 and NIS2 Compliance"
+  ],
+  "ctaHeading": "Ready to scope your next project?",
+  "ctaBody": "Reach out to our engineering team."
+}

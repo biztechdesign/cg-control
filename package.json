@@ -1,0 +1,50 @@
+{
+  "name": "cg-controls-website",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "npm run cms:check && npm run content:check && astro check && astro build",
+    "a11y": "node scripts/a11y-check.mjs",
+    "a11y:dark": "node scripts/a11y-check.mjs --dark",
+    "perf": "node scripts/perf-check.mjs",
+    "preview": "astro preview",
+    "lint": "eslint .",
+    "format": "prettier --check .",
+    "format:fix": "prettier --write .",
+    "typecheck": "astro check",
+    "cms:check": "node scripts/check-keystatic-schema.mjs",
+    "content:check": "node scripts/check-content.mjs",
+    "new:entry": "node scripts/new-entry.mjs"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^14.4.7",
+    "@astrojs/react": "^7.1.8",
+    "@astrojs/sitemap": "^3.7.4",
+    "@keystatic/astro": "^6.0.0",
+    "@keystatic/core": "^0.6.9",
+    "@material-symbols/svg-400": "0.48.2",
+    "astro": "^7.3.5",
+    "glightbox": "^3.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.5.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.10",
+    "@axe-core/playwright": "^4.13.0",
+    "@playwright/test": "^1.63.0",
+    "chrome-launcher": "^1.2.1",
+    "eslint": "^10.11.0",
+    "eslint-plugin-astro": "^3.2.1",
+    "lighthouse": "^13.5.0",
+    "prettier": "^3.9.9",
+    "prettier-plugin-astro": "^1.0.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.70.1"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}

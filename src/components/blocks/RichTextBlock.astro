@@ -1,0 +1,29 @@
+---
+interface Props {
+  variant?: 'default' | 'alt';
+  eyebrow?: string;
+  heading: string;
+  body: string;
+}
+
+const { variant = 'default', eyebrow, heading, body } = Astro.props;
+
+// Plain text only: a blank line starts a new paragraph. Rendered through
+// Astro's normal escaping, so nothing an editor types can inject markup.
+const paragraphs = body
+  .split(/\n\s*\n/)
+  .map((p) => p.trim())
+  .filter(Boolean);
+---
+
+<section class:list={['section', { 'section--alt': variant === 'alt' }]}>
+  <div class="reveal section-inner" data-reveal="block" data-visible="false">
+    <div class="section-intro">
+      {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+      <h2>{heading}</h2>
+      {paragraphs.map((p) => (
+        <p>{p}</p>
+      ))}
+    </div>
+  </div>
+</section>

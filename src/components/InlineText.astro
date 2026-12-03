@@ -1,0 +1,30 @@
+---
+// The segment-rendering half of RichText.astro, exposed on its own for a
+// single line that isn't a paragraph (e.g. a <li>) — same safe-subset
+// parser, same no-set:html guarantee, see src/lib/richtext.ts.
+import { parseInline } from '../lib/richtext';
+
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+---
+
+{parseInline(text).map((segment) => {
+  if (segment.kind === 'code') return <code>{segment.value}</code>;
+  if (segment.kind === 'bold') return <strong>{segment.value}</strong>;
+  if (segment.kind === 'link') {
+    const external = /^https:\/\//i.test(segment.href);
+    return (
+      <a
+        href={segment.href}
+        target={external ? '_blank' : undefined}
+        rel={external ? 'noopener noreferrer' : undefined}
+      >
+        {segment.label}
+      </a>
+    );
+  }
+  return segment.value;
+})}

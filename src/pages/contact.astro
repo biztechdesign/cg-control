@@ -1,0 +1,186 @@
+---
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+
+const entry = await getEntry('contact', 'contact');
+if (!entry) throw new Error('src/content/contact.json is missing its "contact" entry');
+const data = entry.data;
+
+// One LocalBusiness entry per office (proposal doc §7 SEO MUSTs), using the
+// addresses supplied in the client's 'Website updates' document. Kept hardcoded rather than derived from `data`:
+// schema.org needs structured address fields, not the free-text address
+// lines an editor types, so duplicating here (not reading it back out of
+// data.offices) is deliberate, not a drift risk — it never renders on the
+// page itself, only in the JSON-LD script.
+const localBusinessJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    name: 'CG Controls Ltd. — Dublin',
+    telephone: '+353-1-296-5075',
+    email: 'info@cgcontrols.ie',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Unit 10D Nutgrove Office Park, Rathfarnham',
+      addressLocality: 'Dublin',
+      postalCode: 'D14 F258',
+      addressCountry: 'IE',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    name: 'CG Controls Ltd. — Cork',
+    email: 'info@cgcontrols.ie',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Unit 11, Ballyrasna Business Park',
+      addressLocality: 'Little Island, Cork',
+      postalCode: 'T45 AY18',
+      addressCountry: 'IE',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    name: 'CG Controls Ltd. — Wexford',
+    email: 'info@cgcontrols.ie',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Unit 9D Ardcavan Business Park',
+      addressLocality: 'Ardcavan, Wexford',
+      postalCode: 'Y35 A8DH',
+      addressCountry: 'IE',
+    },
+  },
+];
+---
+
+<BaseLayout title={data.title} description={data.description}>
+  {localBusinessJsonLd.map((business) => (
+    <script type="application/ld+json" set:html={JSON.stringify(business)}></script>
+  ))}
+  <PageHero
+    eyebrow={data.heroEyebrow}
+    heading={data.heroHeading}
+    intro={data.heroIntro}
+  />
+
+  <section class="section section--alt">
+    <div class="section-inner contact-layout">
+      <div class="info-grid contact-details">
+        <h2 class="visually-hidden">Our offices</h2>
+        {data.offices.map((office) => (
+          <div class="info-card">
+            <h3>{office.heading}</h3>
+            {office.addressLines.length > 0 && (
+              <p>
+                {office.addressLines.map((line, i) => (
+                  <>
+                    {i > 0 && <br />}
+                    {line}
+                  </>
+                ))}
+              </p>
+            )}
+            {office.phones.map((phone) => (
+              <a href={`tel:${phone.replace(/\s+/g, '')}`} class="text-link">
+                {phone}
+              </a>
+            ))}
+            {office.email && (
+              <a href={`mailto:${office.email}`} class="text-link">
+                {office.email}
+              </a>
+            )}
+          </div>
+        ))}
+      </div>
+
+      <form
+        class="enquiry-form"
+        data-enquiry-form
+        action="/api/contact"
+        method="post"
+        novalidate
+        aria-labelledby="enquiry-title"
+      >
+        <h2 id="enquiry-title" class="enquiry-form__title">
+          {data.formHeading || 'Send us a message'}
+        </h2>
+        <p
+          class="enquiry-form__status"
+          data-form-status
+          role="status"
+          aria-live="polite"
+          hidden
+        ></p>
+
+        <div class="form-field">
+          <label for="name">Name</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            autocomplete="name"
+            required
+            aria-describedby="name-error"
+          />
+          <p class="form-field__error" id="name-error" role="alert" hidden></p>
+        </div>
+
+        <div class="form-field">
+          <label for="email">Email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            autocomplete="email"
+            required
+            aria-describedby="email-error"
+          />
+          <p class="form-field__error" id="email-error" role="alert" hidden></p>
+        </div>
+
+        <div class="form-field">
+          <label for="phone">
+            Phone <span class="form-field__optional">(optional)</span>
+          </label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" />
+        </div>
+
+        <div class="form-field">
+          <label for="message">Message</label>
+          <textarea
+            id="message"
+            name="message"
+            rows="5"
+            required
+            aria-describedby="message-error"
+          ></textarea>
+          <p class="form-field__error" id="message-error" role="alert" hidden></p>
+        </div>
+
+        <!-- Honeypot: real users never see or fill this (visually hidden, not display:none
+             so screen readers that ignore CSS still get an aria-hidden cue); a filled value
+             means a bot filled every field it found. Server-side handling rejects the
+             submission when this is non-empty — see the code comment below. -->
+        <div class="form-field form-field--honeypot" aria-hidden="true">
+          <label for="company-website">Leave this field empty</label>
+          <input
+            type="text"
+            id="company-website"
+            name="company-website"
+            tabindex="-1"
+            autocomplete="off"
+          />
+        </div>
+
+        <button type="submit" class="btn btn-primary enquiry-form__submit">
+          Send message
+        </button>
+      </form>
+    </div>
+  </section>
+</BaseLayout>

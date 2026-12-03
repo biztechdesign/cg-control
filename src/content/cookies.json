@@ -1,0 +1,28 @@
+{
+  "title": "Cookie Policy | CG Controls",
+  "description": "What cookies cgcontrols.ie sets, and why \u2014 no non-essential cookies before consent.",
+  "eyebrow": "Legal",
+  "heading": "Cookie Policy",
+  "lastUpdated": "Last updated: [ DATE \u2014 CG Controls to confirm on publish ]",
+  "sections": [
+    {
+      "heading": "What this site uses today",
+      "table": {
+        "headers": ["Name", "Purpose", "Type", "Duration"],
+        "note": "None at publish time \u2014 no analytics, advertising or third-party tracking cookies are set by this site."
+      }
+    },
+    {
+      "heading": "The content admin panel",
+      "body": "If you're logged into the content admin panel (`/admin/`) as a CG Controls editor, your login session is handled by GitHub's own authentication \u2014 governed by GitHub's cookie policy, not this site's. Ordinary visitors never encounter this."
+    },
+    {
+      "heading": "If that changes",
+      "body": "Should CG Controls add analytics, advertising, or any tool that sets a non-essential cookie, this page \u2014 and a consent banner, as easy to reject as to accept, per Irish Data Protection Commission guidance \u2014 must be updated before that tool goes live, not after."
+    },
+    {
+      "heading": "Questions",
+      "body": "Contact [info@cgcontrols.ie](mailto:info@cgcontrols.ie) with any questions about this policy."
+    }
+  ]
+}

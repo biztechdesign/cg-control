@@ -1,0 +1,59 @@
+{
+  "order": 1,
+  "cardDescription": "Centralised control and management of industrial vision inspection devices, 21 CFR Part 11 compliant.",
+  "title": "SmartVIS Device Management | CG Controls",
+  "description": "SmartVIS: centralised control and management of industrial vision inspection devices, 21 CFR Part 11 compliant, Cognex CSI supported.",
+  "eyebrow": "Products \u00b7 SmartVIS",
+  "headline": "SmartVIS Device Management",
+  "navLabel": "SmartVIS",
+  "intro": "CG Controls SmartVIS is a software system offering a centralised view from which to control and manage industrial vision inspection devices and peripherals in an automated and compliant environment. Facilitates automated batch changeover with a single point of data entry, and fully integrates with Cognex's range of smart cameras and code readers.",
+  "features": [
+    {
+      "n": "01",
+      "title": "Centralised & Integrated",
+      "detail": "Multi-camera recipe management with OPC UA integration for PLCs (Allen-Bradley and Siemens support), digital I/O via Ethernet I/O modules."
+    },
+    {
+      "n": "02",
+      "title": "Wide Application Compatibility",
+      "detail": "Compatible with all Cognex In-Sight cameras, leveraging the Cognex In-Sight SDK for job loading, connection and job viewing."
+    },
+    {
+      "n": "03",
+      "title": "Improves Existing Installs",
+      "detail": "Ideal for retrofitting to existing systems \u2014 compatible with existing camera jobs."
+    },
+    {
+      "n": "04",
+      "title": "Ease of Deployment",
+      "detail": "Low or no cost, minimal changes to jobs required. A recipe stores camera-job assignments and downloads them automatically at session start."
+    },
+    {
+      "n": "05",
+      "title": "Regulatory Compliance",
+      "detail": "Meets requirements of 21 CFR Part 11. Camera jobs and audit trail (system events, configuration changes) stored in SQL Server."
+    },
+    {
+      "n": "06",
+      "title": "Embedded Security",
+      "detail": "Active Directory and local authentication, user authentication and authorisation by role, automated database backup."
+    }
+  ],
+  "standards": ["Cognex CSI Certified", "21 CFR Part 11"],
+  "media": [
+    {
+      "image": "images/smartvis-cognex-cameras-products-smartvis.png",
+      "category": "Smart Cameras",
+      "alt": "Six Cognex smart cameras arranged around the Cognex logo, marked 'Vision Solution Partners'",
+      "caption": "SmartVIS integrates with the Cognex In-Sight camera range"
+    }
+  ],
+  "extraSections": [
+    {
+      "variant": "alt",
+      "eyebrow": "To confirm before launch",
+      "heading": "Platform support needs reconfirmation.",
+      "body": "Our current site lists support for Windows 7 or 10 (x64) and .NET Runtime v4.6. Windows 7 is long past end of support from Microsoft \u2014 CG Controls to confirm the currently supported OS and SQL Server versions before this page goes live. User access levels (Operator, Technician, Supervisor, Engineer, Administrator) carried over as confirmed, with the \"Superviser\" typo on the current site corrected here."
+    }
+  ]
+}

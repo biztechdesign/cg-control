@@ -1,0 +1,64 @@
+{
+  "order": 2,
+  "cardDescription": "Rapid, cost-effective, accurate vial counting \u2014 GAMP and 21 CFR Part 11 validated.",
+  "title": "Vial Counting | CG Controls",
+  "description": "CG Controls Vial Counting: rapid, cost-effective, accurate vial counting solutions, validated to GAMP and 21 CFR Part 11.",
+  "eyebrow": "Products \u00b7 Vial Counting",
+  "headline": "Vial Counting",
+  "intro": "CG Controls Vial Counting is designed to count vials in trays, eliminating the need for manual intervention and enabling rapid deployment of cost-effective, reliable, accurate vial counting \u2014 with higher accuracy of count and throughput versus manual methods. Available as a benchtop model or with an integrated conveyor, with optional label printing for a Tray Count Result Label per tray inspected.",
+  "features": [
+    {
+      "n": "01",
+      "title": "Full Tray Count Verification",
+      "detail": "Verifies accurate quantities of full tray-loaded parts, including vaccine vials."
+    },
+    {
+      "n": "02",
+      "title": "Partial Tray Counting",
+      "detail": "Counts vials on a tray and compares against a required value, returning a status signal to line operators."
+    },
+    {
+      "n": "03",
+      "title": "Cap Colour Detection",
+      "detail": "Reliable detection of vial cap colours, allowing rapid changeover of product and formats."
+    },
+    {
+      "n": "04",
+      "title": "Flip-Off Cap Detection",
+      "detail": "Automated visual inspection of flip-off seals, rapidly identifying any not in place."
+    },
+    {
+      "n": "05",
+      "title": "Inverted Vial Detection",
+      "detail": "Identifies non-counting errors such as upside-down vials."
+    },
+    {
+      "n": "06",
+      "title": "Fallen Vial Detection",
+      "detail": "Identifies pre-packaging errors such as fallen vials or ampoules."
+    }
+  ],
+  "standards": ["GAMP validated", "21 CFR Part 11"],
+  "media": [
+    {
+      "image": "images/vial-counter-conveyor-products-vial-counting.png",
+      "category": "Vial Counting",
+      "alt": "CG Controls Vial Counter MX 3, the integrated-conveyor model, with its touchscreen HMI",
+      "caption": "Conveyor model"
+    },
+    {
+      "image": "images/vial-counter-benchtop.png",
+      "category": "Vial Counting",
+      "alt": "CG Controls benchtop vial counter with its output tray extended, showing counted vials",
+      "caption": "Benchtop model"
+    }
+  ],
+  "extraSections": [
+    {
+      "variant": "alt",
+      "eyebrow": "To confirm before launch",
+      "heading": "Platform support needs reconfirmation.",
+      "body": "Our current site lists support for Windows 7 (32/64-bit) and Windows 10 (32/64-bit). Windows 7 is long past end of support from Microsoft \u2014 CG Controls to confirm currently supported OS versions before this page goes live. User access levels (Operator, Technician, Supervisor, Engineer, Administrator) carried over as confirmed, with the \"Superviser\" typo on the current site corrected here."
+    }
+  ]
+}

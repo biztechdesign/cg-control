@@ -1,0 +1,102 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+
+// Services/Industries/Products/Projects are read live from their
+// collections (same pattern as SiteHeader's mega-menu and the 4 listing
+// pages) rather than hardcoded here a second time — this page used to keep
+// its own parallel list, which is exactly the content-drift bug class
+// CLAUDE.md already flagged and fixed for the homepage's old hardcoded
+// service/industry blurbs. Company/Legal aren't collection-backed (About/
+// Contact/the legal pages are CMS singletons, not slugged entries), so
+// those two sections stay as plain label/href pairs.
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const industries = (await getCollection('industries')).sort((a, b) => a.data.order - b.data.order);
+const products = (await getCollection('products')).sort((a, b) => a.data.order - b.data.order);
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const news = (
+  await getCollection('news', (entry) => !(import.meta.env.PROD && entry.data.draft))
+).sort((a, b) => b.data.date.localeCompare(a.data.date));
+
+const sections = [
+  {
+    title: 'Services',
+    links: [
+      { label: 'All Services', href: '/services/' },
+      ...services.map((s) => ({ label: s.data.headline, href: `/services/${s.id}/` })),
+    ],
+  },
+  {
+    title: 'Industries',
+    links: [
+      { label: 'All Industries', href: '/industries/' },
+      ...industries.map((i) => ({ label: i.data.headline, href: `/industries/${i.id}/` })),
+    ],
+  },
+  {
+    title: 'Products',
+    links: [
+      { label: 'All Products', href: '/products/' },
+      ...products.map((p) => ({ label: p.data.headline, href: `/products/${p.id}/` })),
+    ],
+  },
+  {
+    title: 'Projects',
+    links: [
+      { label: 'All Projects', href: '/projects/' },
+      ...projects.map((p) => ({ label: p.data.projectTitle, href: `/projects/${p.id}/` })),
+    ],
+  },
+  {
+    title: 'News',
+    links: [
+      { label: 'All News', href: '/news/' },
+      ...news.map((n) => ({ label: n.data.headline, href: `/news/${n.id}/` })),
+    ],
+  },
+  {
+    title: 'Company',
+    links: [
+      { label: 'About', href: '/about/' },
+      { label: 'Partners & Certifications', href: '/about/#partners' },
+      { label: 'Offices', href: '/about/#offices' },
+      { label: 'Contact', href: '/contact/' },
+    ],
+  },
+  {
+    title: 'Legal',
+    links: [
+      { label: 'Privacy Policy', href: '/privacy/' },
+      { label: 'Cookie Policy', href: '/cookies/' },
+      { label: 'Accessibility Statement', href: '/accessibility/' },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Sitemap | CG Controls"
+  description="Every page on cgcontrols.ie, organised by section."
+>
+  <PageHero eyebrow="Navigate" heading="Sitemap" compact />
+
+  <section class="section">
+    <div class="section-inner">
+      <div class="link-grid">
+        {sections.map((section) => (
+          <div>
+            <h2>{section.title}</h2>
+            <ul>
+              {section.links.map((link) => (
+                <li>
+                  <a href={link.href}>{link.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
