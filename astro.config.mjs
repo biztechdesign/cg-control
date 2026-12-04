@@ -44,7 +44,7 @@ export const redirectMap = {
 const isPreviewBuild = process.env.GITHUB_PAGES_PREVIEW === 'true';
 
 export default defineConfig({
-  site: isPreviewBuild ? 'https://example.github.io' : 'https://cgcontrols.ie',
+  site: isPreviewBuild ? 'https://biztechdesign.github.io' : 'https://cgcontrols.ie',
   base: isPreviewBuild ? '/cg-control' : undefined,
   output: 'static',
   // Keystatic (see docs/CMS-KEYSTATIC.md) injects its own /keystatic and

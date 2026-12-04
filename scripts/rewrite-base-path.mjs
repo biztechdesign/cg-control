@@ -11,6 +11,7 @@
 // but it's only wired into deploy-preview.yml regardless).
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const base = process.argv[2];
 if (!base || !base.startsWith('/')) {
@@ -18,7 +19,7 @@ if (!base || !base.startsWith('/')) {
   process.exit(1);
 }
 
-const distDir = new URL('../dist', import.meta.url).pathname;
+const distDir = fileURLToPath(new URL('../dist/client', import.meta.url));
 
 async function* walk(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
