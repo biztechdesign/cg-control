@@ -7,6 +7,7 @@
 // See docs/BRAND-GUIDELINES.md.
 import type { ImageMetadata } from 'astro';
 import { Picture } from 'astro:assets';
+import ImagePlaceholder from './ImagePlaceholder.astro';
 import IconZoom from '@material-symbols/svg-400/outlined/zoom_in.svg';
 
 interface Item {
@@ -14,6 +15,8 @@ interface Item {
   alt: string;
   caption?: string;
   category?: string;
+  /** Frame colour matching the picture's own background (default white). */
+  frameColor?: string;
 }
 
 interface Props {
@@ -25,11 +28,15 @@ const count = items.length;
 const layout = count === 1 ? 'single' : count === 2 || count === 4 ? 'pairs' : 'trios';
 ---
 
+{count === 0 && <ImagePlaceholder wide />}
 <div class="media-cards" data-layout={layout}>
   {items.map((item) => (
-    <figure class="media-card" style={`--ratio: ${item.image.width / item.image.height}`}>
+    <figure class="media-card">
       <a class="media-card__link" href={item.image.src} data-title={item.caption} data-glightbox>
-        <span class="media-card__frame">
+        <span
+          class="media-card__frame"
+          style={item.frameColor ? `background-color: ${item.frameColor}` : undefined}
+        >
           <Picture
             src={item.image}
             alt={item.alt}
@@ -177,10 +184,6 @@ const layout = count === 1 ? 'single' : count === 2 || count === 4 ? 'pairs' : '
     color: #fff;
   }
 
-  .media-cards[data-layout='single'] .media-card__frame {
-    aspect-ratio: var(--ratio);
-  }
-
   @media (min-width: 768px) {
     .media-cards[data-layout='pairs'] .media-card,
     .media-cards[data-layout='trios'] .media-card {
@@ -189,12 +192,13 @@ const layout = count === 1 ? 'single' : count === 2 || count === 4 ? 'pairs' : '
 
     .media-cards[data-layout='single'] .media-card__link {
       display: grid;
-      /* Image column sized from the picture: at most 480px tall, 62% wide. */
-      grid-template-columns: min(62%, calc(480px * var(--ratio))) minmax(0, 1fr);
+      /* The same split and height on every page, whatever the picture. */
+      grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
     }
 
     .media-cards[data-layout='single'] .media-card__frame {
-      align-self: center;
+      aspect-ratio: auto;
+      min-height: 360px;
     }
 
     .media-cards[data-layout='single'] .media-card__body {
@@ -225,6 +229,10 @@ const layout = count === 1 ? 'single' : count === 2 || count === 4 ? 'pairs' : '
   }
 
   @media (min-width: 1024px) {
+    .media-cards[data-layout='single'] .media-card__frame {
+      min-height: 440px;
+    }
+
     .media-cards[data-layout='trios'] .media-card {
       width: calc((100% - 48px) / 3);
     }

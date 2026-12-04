@@ -71,6 +71,10 @@ const mediaItem = (image: ImageFunction) =>
     caption: z.string().optional(),
     // Short label above the caption on the image card, e.g. "Safety Systems".
     category: z.string().optional(),
+    frameColor: z
+      .string()
+      .regex(/^#[0-9a-fA-F]{6}$/)
+      .optional(),
   });
 
 export const servicesSchema = (image: ImageFunction) =>
@@ -141,6 +145,10 @@ export const industriesSchema = (image: ImageFunction) =>
 export const projectsSchema = (image: ImageFunction) =>
   z.object({
     order: z.number(),
+    diagramFrameColor: z
+      .string()
+      .regex(/^#[0-9a-fA-F]{6}$/)
+      .optional(),
     heroImage: image().optional(),
     // The 4 fixed filter chips on /projects/ — kept distinct from `sector`
     // below, which is the (sometimes more specific) sector text shown on

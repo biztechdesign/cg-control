@@ -1,0 +1,38 @@
+---
+// A heading-and-paragraph section, shared by service, product and industry
+// pages. Styles live in styles/theme-blue.css (.text-band).
+//   deep   navy band: heading left, paragraph in a glass panel on the right
+//   light  open block on white with the CG graphic beside it
+import BrandOrbit from './BrandOrbit.astro';
+
+interface Props {
+  tone: 'deep' | 'light';
+  eyebrow?: string;
+  heading: string;
+  body: string;
+}
+
+const { tone, eyebrow, heading, body } = Astro.props;
+---
+
+<section
+  class:list={[
+    'section',
+    'text-band',
+    tone === 'deep' ? 'text-band--deep section--deep' : 'text-band--light',
+  ]}
+>
+  {tone === 'deep' && <div class="brand-mark text-band__mark" aria-hidden="true" />}
+  <div class="reveal section-inner" data-reveal="text-band" data-visible="false">
+    <div class="section-intro section-intro--split">
+      {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+      <h2>{heading}</h2>
+      <p>{body}</p>
+    </div>
+    {tone === 'light' && (
+      <div class="text-band__art">
+        <BrandOrbit />
+      </div>
+    )}
+  </div>
+</section>

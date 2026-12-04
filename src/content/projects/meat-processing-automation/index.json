@@ -32,6 +32,7 @@
     "Energy monitoring, reducing operational costs",
     "Improved quality and reduced cost of compliance"
   ],
+  "diagramFrameColor": "#030305",
   "diagramImage": "images/siemens-simatic-hmi-panels-projects-meat-processing-automation.png",
   "diagramAlt": "Range of Siemens Simatic HMI touchscreen panels of varying sizes",
   "diagramCaption": "Representative Simatic HMI hardware, the same range used for local operator control on this line"

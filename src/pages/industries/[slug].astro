@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import IndustryPageLayout from '../../layouts/IndustryPageLayout.astro';
+import TextBand from '../../components/TextBand.astro';
 
 export async function getStaticPaths() {
   const entries = await getCollection('industries');
@@ -25,15 +26,14 @@ const { data } = entry;
   media={data.media}
   heroImage={data.heroImage}
 >
-  {data.extraSections.map((section) => (
-    <section class:list={['section', { 'section--alt': section.variant === 'alt' }]}>
-      <div class="section-inner">
-        <div class="section-intro">
-          <span class="eyebrow">{section.eyebrow}</span>
-          <h2>{section.heading}</h2>
-          <p>{section.body}</p>
-        </div>
-      </div>
-    </section>
+  {/* Navy first, so it stands apart from the light sections above; a second
+      text section would use the light style. */}
+  {data.extraSections.map((section, index) => (
+    <TextBand
+      tone={index % 2 === 0 ? 'deep' : 'light'}
+      eyebrow={section.eyebrow}
+      heading={section.heading}
+      body={section.body}
+    />
   ))}
 </IndustryPageLayout>

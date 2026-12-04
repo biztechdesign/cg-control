@@ -12,6 +12,7 @@ interface MediaItem {
   image: ImageMetadata;
   alt: string;
   caption?: string;
+  frameColor?: string;
   category?: string;
 }
 
@@ -83,20 +84,18 @@ const trail = [
     </div>
   </section>
 
-  {media.length > 0 && (
-    <section class="section media-section">
-      <div class="reveal section-inner" data-reveal="media" data-visible="false">
-        <div class="section-intro">
-          <span class="eyebrow">Our Hardware</span>
-          <h2>Hardware you can trust</h2>
-        </div>
-        <MediaGallery items={media} />
+  <section class="section media-section">
+    <div class="reveal section-inner" data-reveal="media" data-visible="false">
+      <div class="section-intro">
+        <span class="eyebrow">Our Hardware</span>
+        <h2>Hardware you can trust</h2>
       </div>
-    </section>
-  )}
+      <MediaGallery items={media} />
+    </div>
+  </section>
 
   {certifications.length > 0 && (
-    <section class:list={['section', 'standards', { 'section--alt': media.length > 0 }]}>
+    <section class:list={['section', 'standards', 'section--alt']}>
       <div
         class="reveal section-inner standards__inner"
         data-reveal="standards"

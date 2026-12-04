@@ -64,6 +64,10 @@ const mediaField = (collectionDir: string) =>
       }),
       caption: fields.text({ label: 'Caption', validation: { isRequired: false } }),
       category: fields.text({ label: 'Category label', validation: { isRequired: false } }),
+      frameColor: fields.text({
+        label: 'Frame colour, e.g. #030305 (optional)',
+        validation: { isRequired: false },
+      }),
     }),
     { label: 'Photos', itemLabel: (props) => props.fields.alt.value || 'Photo' },
   );
@@ -321,6 +325,10 @@ export default config({
           name: { label: 'Project title', validation: { isRequired: true } },
         }),
         order: fields.integer({ label: 'Listing order', defaultValue: 0 }),
+        diagramFrameColor: fields.text({
+          label: 'Diagram frame colour, e.g. #030305 (optional)',
+          validation: { isRequired: false },
+        }),
         heroImage: fields.image({
           label: 'Hero background photo (optional)',
           directory: 'src/content/projects',
@@ -572,6 +580,10 @@ export default config({
               }),
               caption: fields.text({ label: 'Caption', validation: { isRequired: false } }),
               category: fields.text({ label: 'Category label', validation: { isRequired: false } }),
+              frameColor: fields.text({
+                label: 'Frame colour, e.g. #030305 (optional)',
+                validation: { isRequired: false },
+              }),
             }),
           },
         ),

@@ -46,6 +46,7 @@
     {
       "image": "images/siemens-simatic-hmi-panels-services-scada-hmi.png",
       "category": "HMI Panels",
+      "frameColor": "#030305",
       "alt": "Range of Siemens Simatic HMI touchscreen panels of varying sizes",
       "caption": "Siemens Simatic HMI panel range"
     }

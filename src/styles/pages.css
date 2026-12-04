@@ -359,9 +359,10 @@
 }
 
 .enquiry-form__title {
-  margin: 0 0 4px;
-  font-size: var(--type-h3);
-  line-height: 1.3;
+  margin: 0 0 8px;
+  font-size: var(--type-h2);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
   font-weight: 600;
 }
 

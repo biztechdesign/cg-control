@@ -26,6 +26,7 @@ interface Props {
   diagramImage?: ImageMetadata;
   diagramAlt?: string;
   diagramCaption?: string;
+  diagramFrameColor?: string;
   heroImage?: ImageMetadata;
 }
 
@@ -47,6 +48,7 @@ const {
   diagramImage,
   diagramAlt,
   diagramCaption,
+  diagramFrameColor,
   heroImage,
 } = Astro.props;
 
@@ -127,26 +129,29 @@ const articleJsonLd = {
     </div>
   </section>
 
-  {diagramImage && (
-    <section class="section media-section">
-      <div class="reveal section-inner" data-reveal="media" data-visible="false">
-        <div class="section-intro">
-          <span class="eyebrow">Documentation</span>
-          <h2>System architecture.</h2>
-        </div>
-        <MediaGallery
-          items={[
-            {
-              image: diagramImage,
-              alt: diagramAlt ?? 'Project system architecture diagram',
-              caption: diagramCaption,
-              category: 'System architecture',
-            },
-          ]}
-        />
+  <section class="section media-section">
+    <div class="reveal section-inner" data-reveal="media" data-visible="false">
+      <div class="section-intro">
+        <span class="eyebrow">Documentation</span>
+        <h2>System architecture.</h2>
       </div>
-    </section>
-  )}
+      <MediaGallery
+        items={
+          diagramImage
+            ? [
+                {
+                  image: diagramImage,
+                  alt: diagramAlt ?? 'Project system architecture diagram',
+                  caption: diagramCaption,
+                  category: 'System architecture',
+                  frameColor: diagramFrameColor,
+                },
+              ]
+            : []
+        }
+      />
+    </div>
+  </section>
 
   <section class="section section--deep">
     <div class="brand-mark brand-mark--industries" aria-hidden="true"></div>

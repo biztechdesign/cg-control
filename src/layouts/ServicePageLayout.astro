@@ -16,6 +16,7 @@ interface MediaItem {
   image: ImageMetadata;
   alt: string;
   caption?: string;
+  frameColor?: string;
   category?: string;
 }
 
@@ -106,17 +107,15 @@ const entityJsonLd =
     </div>
   </PageHero>
 
-  {media.length > 0 && (
-    <section class="section section--alt media-section">
-      <div class="reveal section-inner" data-reveal="media" data-visible="false">
-        <div class="section-intro">
-          <span class="eyebrow">Our Hardware</span>
-          <h2>Hardware you can trust</h2>
-        </div>
-        <MediaGallery items={media} />
+  <section class="section section--alt media-section">
+    <div class="reveal section-inner" data-reveal="media" data-visible="false">
+      <div class="section-intro">
+        <span class="eyebrow">Our Hardware</span>
+        <h2>Hardware you can trust</h2>
       </div>
-    </section>
-  )}
+      <MediaGallery items={media} />
+    </div>
+  </section>
 
   {features.length > 0 && (
     <section class="section">
@@ -139,13 +138,7 @@ const entityJsonLd =
   )}
 
   {standards.length > 0 && (
-    <section
-      class:list={[
-        'section',
-        'standards',
-        { 'section--alt': features.length > 0 || media.length === 0 },
-      ]}
-    >
+    <section class:list={['section', 'standards', { 'section--alt': features.length > 0 }]}>
       <div
         class="reveal section-inner standards__inner"
         data-reveal="standards"
