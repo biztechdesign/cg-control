@@ -1,4 +1,5 @@
 {
+  "heroImage": "images/hero-services-infrastructure.jpg",
   "order": 4,
   "cardIcon": "stack",
   "cardDescription": "Resilient, redundant infrastructure and virtualisation for SCADA servers and control-room hardware.",

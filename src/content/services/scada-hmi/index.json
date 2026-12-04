@@ -1,4 +1,5 @@
 {
+  "heroImage": "images/hero-services-scada-hmi.jpg",
   "order": 2,
   "cardIcon": "monitor",
   "cardDescription": "SCADA and HMI systems built on Siemens WinCC \u2014 Ireland's only certified Siemens Solution Partner for WinCC.",

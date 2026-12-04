@@ -141,6 +141,7 @@ export const industriesSchema = (image: ImageFunction) =>
 export const projectsSchema = (image: ImageFunction) =>
   z.object({
     order: z.number(),
+    heroImage: image().optional(),
     // The 4 fixed filter chips on /projects/ — kept distinct from `sector`
     // below, which is the (sometimes more specific) sector text shown on
     // the case study's own page and doesn't have to match a filter chip.

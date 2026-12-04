@@ -2,6 +2,7 @@
 import { getCollection, getEntry } from 'astro:content';
 import IconArrow from '@material-symbols/svg-400/outlined/arrow_forward.svg';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import heroImage from '../../assets/banners/hero-products-listing.jpg';
 import PageHero from '../../components/PageHero.astro';
 import CtaBand from '../../components/CtaBand.astro';
 
@@ -15,6 +16,7 @@ if (!home) throw new Error('src/content/home.json is missing its "home" entry');
   description="SmartVIS device management software and Vial Counting — CG Controls' own vision inspection products."
 >
   <PageHero
+    image={heroImage}
     eyebrow="What we build"
     heading="Our own vision inspection products."
     intro="Built on Cognex hardware, validated to GAMP and 21 CFR Part 11."

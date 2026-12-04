@@ -2,6 +2,7 @@
 import { getCollection, getEntry } from 'astro:content';
 import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ImagePlaceholder from '../components/ImagePlaceholder.astro';
 import { serviceIcons, industryIcon } from '../lib/icons';
 import IconArrow from '@material-symbols/svg-400/outlined/arrow_forward.svg';
 import siemensPartnerBadge from '../assets/partners/siemens-partner-badge.png';
@@ -294,7 +295,7 @@ const heroTiles = [
                   loading="lazy"
                 />
               ) : (
-                <span class="font-mono">[ PROJECT PHOTOGRAPHY ]</span>
+                <ImagePlaceholder />
               )}
             </div>
             <div class="projects-grid__body">

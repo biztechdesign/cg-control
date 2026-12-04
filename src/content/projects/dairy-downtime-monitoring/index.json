@@ -1,4 +1,5 @@
 {
+  "heroImage": "images/hero-projects-dairy-downtime-monitoring.jpg",
   "order": 2,
   "filterSector": "Food, Beverage & Dairy",
   "listSummary": "A Siemens WinCC downtime-monitoring solution giving group-wide visibility into production downtime.",

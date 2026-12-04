@@ -3,6 +3,7 @@ import { getEntry } from 'astro:content';
 import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
+import heroImage from '../assets/banners/hero-about.jpg';
 import CtaBand from '../components/CtaBand.astro';
 import RichText from '../components/RichText.astro';
 import IconExpertise from '@material-symbols/svg-400/outlined/workspace_premium.svg';
@@ -28,6 +29,7 @@ const badgeAlt = {
 
 <BaseLayout title={data.title} description={data.description}>
   <PageHero
+    image={heroImage}
     eyebrow={data.heroEyebrow}
     heading={data.heroHeading}
     intro={data.heroIntro}

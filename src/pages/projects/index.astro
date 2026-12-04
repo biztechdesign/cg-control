@@ -4,6 +4,8 @@ import { Picture } from 'astro:assets';
 import IconArrow from '@material-symbols/svg-400/outlined/arrow_forward.svg';
 import IconChevron from '@material-symbols/svg-400/outlined/keyboard_arrow_down.svg';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import heroImage from '../../assets/banners/hero-projects-listing.jpg';
+import ImagePlaceholder from '../../components/ImagePlaceholder.astro';
 import PageHero from '../../components/PageHero.astro';
 import CtaBand from '../../components/CtaBand.astro';
 
@@ -37,6 +39,7 @@ const serviceFilters = [
   description="Automation, SCADA and machine vision projects delivered for regulated manufacturers in Ireland and further afield."
 >
   <PageHero
+    image={heroImage}
     eyebrow="Our work"
     heading="Projects."
     intro="Real automation, SCADA and machine vision projects, filterable by industry and service."
@@ -101,7 +104,7 @@ const serviceFilters = [
                     loading="lazy"
                   />
                 ) : (
-                  <span class="font-mono">[ PROJECT PHOTOGRAPHY ]</span>
+                  <ImagePlaceholder />
                 )}
               </div>
               <div class="projects-grid__body">

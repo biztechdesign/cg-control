@@ -218,7 +218,6 @@
 
 .projects-grid__image {
   --grid-line: rgb(120 190 235 / 10%);
-  height: 180px;
   background-color: var(--color-panel);
   display: flex;
   align-items: center;

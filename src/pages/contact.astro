@@ -2,6 +2,7 @@
 import { getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
+import heroImage from '../assets/banners/hero-contact.jpg';
 
 const entry = await getEntry('contact', 'contact');
 if (!entry) throw new Error('src/content/contact.json is missing its "contact" entry');
@@ -62,6 +63,7 @@ const localBusinessJsonLd = [
     <script type="application/ld+json" set:html={JSON.stringify(business)}></script>
   ))}
   <PageHero
+    image={heroImage}
     eyebrow={data.heroEyebrow}
     heading={data.heroHeading}
     intro={data.heroIntro}

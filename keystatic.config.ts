@@ -321,6 +321,11 @@ export default config({
           name: { label: 'Project title', validation: { isRequired: true } },
         }),
         order: fields.integer({ label: 'Listing order', defaultValue: 0 }),
+        heroImage: fields.image({
+          label: 'Hero background photo (optional)',
+          directory: 'src/content/projects',
+          validation: { isRequired: false },
+        }),
         relatedServiceSlugs: fields.multiRelationship({
           label:
             "Related service slugs (used on those services' Related projects section — e.g. automation, scada-hmi)",

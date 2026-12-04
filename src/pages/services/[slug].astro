@@ -4,6 +4,7 @@ import { Picture } from 'astro:assets';
 import IconArrow from '@material-symbols/svg-400/outlined/arrow_forward.svg';
 import ServicePageLayout from '../../layouts/ServicePageLayout.astro';
 import BrandOrbit from '../../components/BrandOrbit.astro';
+import ImagePlaceholder from '../../components/ImagePlaceholder.astro';
 
 export async function getStaticPaths() {
   const entries = await getCollection('services');
@@ -71,7 +72,7 @@ const relatedProjects = allProjects
         <div class="related-projects__grid stagger">
           {relatedProjects.map((project) => (
             <a href={`/projects/${project.id}/`} class="card related-project-card">
-              {project.data.diagramImage && (
+              {project.data.diagramImage ? (
                 <div aria-hidden="true" class="related-project-card__image">
                   <Picture
                     src={project.data.diagramImage}
@@ -82,6 +83,8 @@ const relatedProjects = allProjects
                     loading="lazy"
                   />
                 </div>
+              ) : (
+                <ImagePlaceholder />
               )}
               <div class="related-project-card__body">
                 <span class="chip">{project.data.filterSector}</span>

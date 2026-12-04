@@ -2,6 +2,7 @@
 import { getCollection, getEntry } from 'astro:content';
 import IconArrow from '@material-symbols/svg-400/outlined/arrow_forward.svg';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import heroImage from '../../assets/banners/hero-services-listing.jpg';
 import PageHero from '../../components/PageHero.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { serviceIcons } from '../../lib/icons';
@@ -15,7 +16,12 @@ if (!home) throw new Error('src/content/home.json is missing its "home" entry');
   title="Services | CG Controls"
   description="Automation, SCADA, machine vision, IT/OT security and infrastructure services for regulated manufacturers in Ireland and Europe."
 >
-  <PageHero eyebrow="Services" heading="What we do" intro={home.data.servicesIntro} />
+  <PageHero
+    image={heroImage}
+    eyebrow="Services"
+    heading="What we do"
+    intro={home.data.servicesIntro}
+  />
 
   <section class="section section--alt">
     <div class="reveal section-inner" data-reveal="services" data-visible="false">

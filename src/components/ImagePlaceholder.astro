@@ -1,0 +1,46 @@
+---
+// Stand-in for a card that has no image yet: navy frame, engineering grid and
+// the CG "C" mark, in the same 16:10 shape as a real image so cards line up.
+// Decorative only. See docs/BRAND-GUIDELINES.md.
+---
+
+<div class="image-placeholder" aria-hidden="true">
+  <span class="image-placeholder__mark"></span>
+  <span class="image-placeholder__text">Image coming soon</span>
+</div>
+
+<style>
+  .image-placeholder {
+    --grid-line: rgb(120 190 235 / 10%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background-color: var(--color-panel);
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 40px 40px;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .image-placeholder__mark {
+    width: 56px;
+    height: 56px;
+    background: var(--brand-bright);
+    opacity: 0.75;
+    -webkit-mask: url('../assets/home/cg-mark-mask.png') center / contain no-repeat;
+    mask: url('../assets/home/cg-mark-mask.png') center / contain no-repeat;
+  }
+
+  .image-placeholder__text {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #a9b8c6;
+  }
+</style>

@@ -26,6 +26,7 @@ interface Props {
   diagramImage?: ImageMetadata;
   diagramAlt?: string;
   diagramCaption?: string;
+  heroImage?: ImageMetadata;
 }
 
 const {
@@ -46,6 +47,7 @@ const {
   diagramImage,
   diagramAlt,
   diagramCaption,
+  heroImage,
 } = Astro.props;
 
 const trail = [
@@ -73,7 +75,12 @@ const articleJsonLd = {
 <BaseLayout title={title} description={description}>
   <Breadcrumbs trail={trail} />
   <script type="application/ld+json" set:html={JSON.stringify(articleJsonLd)}></script>
-  <PageHero eyebrow={`Projects · ${sector}`} heading={projectTitle} intro={summary} />
+  <PageHero
+    image={heroImage}
+    eyebrow={`Projects · ${sector}`}
+    heading={projectTitle}
+    intro={summary}
+  />
 
   <section class="meta-strip">
     <div class="meta-strip__grid">

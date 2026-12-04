@@ -3,6 +3,7 @@ import { getCollection, getEntry } from 'astro:content';
 import IconArrow from '@material-symbols/svg-400/outlined/arrow_forward.svg';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
+import heroImage from '../../assets/industries/hero-industries-listing.jpg';
 import CtaBand from '../../components/CtaBand.astro';
 import { industryIcon } from '../../lib/icons';
 
@@ -16,6 +17,7 @@ if (!home) throw new Error('src/content/home.json is missing its "home" entry');
   description="CG Controls serves Pharma & Life Sciences, Medical Devices, Food, Beverage & Dairy, and Industrial Manufacturing clients across Ireland and Europe."
 >
   <PageHero
+    image={heroImage}
     eyebrow="Who we work with"
     heading="Built for regulated manufacturing."
     intro="Four industries, decades of sector-specific automation experience in each."
