@@ -49,12 +49,5 @@
       "caption": "SmartVIS integrates with the Cognex In-Sight camera range"
     }
   ],
-  "extraSections": [
-    {
-      "variant": "alt",
-      "eyebrow": "To confirm before launch",
-      "heading": "Platform support needs reconfirmation.",
-      "body": "Our current site lists support for Windows 7 or 10 (x64) and .NET Runtime v4.6. Windows 7 is long past end of support from Microsoft \u2014 CG Controls to confirm the currently supported OS and SQL Server versions before this page goes live. User access levels (Operator, Technician, Supervisor, Engineer, Administrator) carried over as confirmed, with the \"Superviser\" typo on the current site corrected here."
-    }
-  ]
+  "extraSections": []
 }

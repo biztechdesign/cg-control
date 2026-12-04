@@ -25,6 +25,15 @@ const allProjects = await getCollection('projects');
 const relatedProjects = allProjects
   .filter((project) => (project.data.relatedServiceSlugs ?? []).includes(entry.id))
   .sort((a, b) => a.data.order - b.data.order);
+// "Related projects" is grey unless the section just above it is already grey.
+// Text sections are navy or white; without them the standards band (or, on a
+// bare page, the image band) sits directly above.
+const noPoints = data.features.length === 0;
+const aboveIsGrey =
+  data.extraSections.length === 0 &&
+  (data.standards.length > 0
+    ? !noPoints || data.media.length === 0
+    : noPoints && data.media.length > 0);
 ---
 
 <ServicePageLayout
@@ -65,7 +74,7 @@ const relatedProjects = allProjects
   ))}
 
   {relatedProjects.length > 0 && (
-    <section class="section section--alt related-projects">
+    <section class:list={['section', 'related-projects', { 'section--alt': !aboveIsGrey }]}>
       <div class="reveal section-inner" data-reveal="related" data-visible="false">
         <span class="eyebrow">Our work</span>
         <h2 class="related-projects__heading">Related projects</h2>
@@ -120,8 +129,20 @@ const relatedProjects = allProjects
 
   .related-projects__grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: 24px;
+  }
+
+  @media (min-width: 768px) {
+    .related-projects__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .related-projects__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
 
   .related-project-card {

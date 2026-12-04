@@ -50,12 +50,5 @@
       "caption": "Siemens Simatic HMI panel range"
     }
   ],
-  "extraSections": [
-    {
-      "variant": "alt",
-      "eyebrow": "To confirm",
-      "heading": "Current SCADA platform coverage",
-      "body": "The list above reflects platforms confirmed on our current site. If Siemens WinCC Unified or other current-generation platforms should be added, CG Controls to confirm before this page goes live."
-    }
-  ]
+  "extraSections": []
 }

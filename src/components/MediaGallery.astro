@@ -27,8 +27,8 @@ const layout = count === 1 ? 'single' : count === 2 || count === 4 ? 'pairs' : '
 
 <div class="media-cards" data-layout={layout}>
   {items.map((item) => (
-    <figure class="media-card">
-      <a class="media-card__link" href={item.image.src} title={item.caption} data-glightbox>
+    <figure class="media-card" style={`--ratio: ${item.image.width / item.image.height}`}>
+      <a class="media-card__link" href={item.image.src} data-title={item.caption} data-glightbox>
         <span class="media-card__frame">
           <Picture
             src={item.image}
@@ -177,6 +177,10 @@ const layout = count === 1 ? 'single' : count === 2 || count === 4 ? 'pairs' : '
     color: #fff;
   }
 
+  .media-cards[data-layout='single'] .media-card__frame {
+    aspect-ratio: var(--ratio);
+  }
+
   @media (min-width: 768px) {
     .media-cards[data-layout='pairs'] .media-card,
     .media-cards[data-layout='trios'] .media-card {
@@ -185,11 +189,12 @@ const layout = count === 1 ? 'single' : count === 2 || count === 4 ? 'pairs' : '
 
     .media-cards[data-layout='single'] .media-card__link {
       display: grid;
-      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      /* Image column sized from the picture: at most 480px tall, 62% wide. */
+      grid-template-columns: min(62%, calc(480px * var(--ratio))) minmax(0, 1fr);
     }
 
     .media-cards[data-layout='single'] .media-card__frame {
-      aspect-ratio: 16 / 10;
+      align-self: center;
     }
 
     .media-cards[data-layout='single'] .media-card__body {

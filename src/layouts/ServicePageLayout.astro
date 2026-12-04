@@ -139,7 +139,13 @@ const entityJsonLd =
   )}
 
   {standards.length > 0 && (
-    <section class="section section--alt standards">
+    <section
+      class:list={[
+        'section',
+        'standards',
+        { 'section--alt': features.length > 0 || media.length === 0 },
+      ]}
+    >
       <div
         class="reveal section-inner standards__inner"
         data-reveal="standards"
